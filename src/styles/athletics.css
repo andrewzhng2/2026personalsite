@@ -1,0 +1,1993 @@
+/* ═════════════════════════ Athletics: four quarters ═════════════════════════ */
+.ax {
+  --yel: #ffd21f;
+  --blk: #141100;
+  --mono: var(--f-career), ui-monospace, monospace;
+  --anton: var(--f-athletics), Impact, sans-serif;
+  background: var(--yel);
+  color: var(--blk);
+}
+
+.ax-q {
+  position: relative;
+}
+
+/* ───────────── Scoreboard ───────────── */
+.ax-sb {
+  position: fixed;
+  top: calc(var(--pad) - 9px);
+  left: 50%;
+  z-index: 61;
+  translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 6px 12px;
+  border: 2px solid #2a2a26;
+  border-radius: 6px;
+  background: #0b0b0a;
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    inset 0 0 0 1px rgba(255, 210, 31, 0.08);
+  font-family: var(--mono);
+  color: var(--yel);
+  text-shadow: 0 0 6px rgba(255, 210, 31, 0.55);
+  white-space: nowrap;
+}
+/* LED dot matrix over the digits. */
+.ax-sb::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle, transparent 0 0.9px, rgba(0, 0, 0, 0.5) 1.3px) 0 0 / 3px 3px;
+  pointer-events: none;
+}
+.ax-sb__score {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.ax-sb__team {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  opacity: 0.7;
+}
+.ax-sb__digits,
+.ax-sb__clock {
+  font-size: 20px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.ax-sb__clock {
+  min-width: 4.6ch;
+  text-align: right;
+}
+.ax-sb__qs {
+  display: flex;
+  gap: 4px;
+}
+.ax-sb__q {
+  position: relative;
+  z-index: 1;
+  padding: 3px 7px;
+  border: 1px solid rgba(255, 210, 31, 0.25);
+  border-radius: 3px;
+  font-size: 12px;
+  color: rgba(255, 210, 31, 0.45);
+  text-shadow: none;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+.ax-sb__q:hover {
+  color: var(--yel);
+}
+.ax-sb__q[data-on] {
+  background: var(--yel);
+  color: var(--blk);
+}
+@keyframes ax-blink {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* ───────────── Shared pieces ───────────── */
+.ax-qhead {
+  position: relative;
+  z-index: 3;
+  padding: calc(var(--pad) + 60px) var(--pad) 0;
+}
+.ax-qhead__kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ax-qhead__q {
+  padding: 3px 8px;
+  background: var(--blk);
+  color: var(--yel);
+  font-family: var(--mono);
+}
+.ax-qhead__title {
+  font-family: var(--anton);
+  font-size: clamp(64px, 11vw, 200px);
+  font-weight: 400;
+  line-height: 0.88;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.ax-qhead--light {
+  color: #fff;
+}
+.ax-qhead--light .ax-qhead__q {
+  background: var(--yel);
+  color: var(--blk);
+}
+.ax-qhead--light .ax-qhead__title {
+  text-shadow: 0 4px 30px rgba(0, 0, 0, 0.25);
+}
+
+.ax-sub {
+  margin-bottom: 20px;
+  font-family: var(--anton);
+  font-size: clamp(32px, 4.4vw, 64px);
+  font-weight: 400;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.ax-card {
+  padding: 22px;
+  border-radius: 6px;
+  background: #fff6e6;
+  color: #2b1408;
+}
+.ax-card--dark {
+  border: 1px solid #2d2d30;
+  background: #1f1f21;
+  color: #edeae2;
+}
+.ax-card__kicker {
+  margin-bottom: 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #b8742e;
+}
+.ax-card--dark .ax-card__kicker {
+  color: var(--yel);
+}
+.ax-card__title {
+  margin: 0;
+  font-family: var(--anton);
+  font-size: clamp(28px, 2.6vw, 38px);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+.ax-card__facts {
+  display: grid;
+  gap: 8px;
+  margin: 14px 0 0;
+}
+.ax-card__facts div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid rgba(43, 20, 8, 0.15);
+}
+.ax-card__facts dt {
+  font-family: var(--mono);
+  font-size: 12px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.ax-card__facts dd {
+  margin: 0;
+  text-align: right;
+}
+.ax-card__note {
+  margin-top: 12px;
+  font-style: italic;
+  opacity: 0.75;
+}
+
+/* Highlight reel */
+.ax-reel {
+  width: min(620px, 100%);
+  margin: 0 auto;
+}
+.ax-reel__screen {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 6px solid #111;
+  outline: 2px solid var(--yel);
+  background: #000;
+}
+.ax-reel__cap {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.ax-reel__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e0312b;
+  animation: ax-blink 1.2s steps(2) infinite;
+}
+
+/* ═════════════ Q1 Basketball ═════════════ */
+.ax-q1 {
+  background: var(--yel);
+}
+.ax-court {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+}
+.ax-court__svg {
+  display: block;
+  flex: 1 1 0;
+  width: 100%;
+  min-height: 0;
+  cursor: crosshair;
+  overflow: visible;
+}
+.ax-court__floor {
+  fill: #f5c400;
+}
+.ax-court__lines {
+  fill: none;
+  stroke: var(--blk);
+  stroke-width: 4;
+  opacity: 0.32;
+}
+.ax-court__pole {
+  fill: var(--blk);
+}
+.ax-court__board {
+  fill: #fff3b0;
+  stroke: var(--blk);
+  stroke-width: 6;
+}
+.ax-court__square {
+  fill: none;
+  stroke: var(--blk);
+  stroke-width: 5;
+}
+.ax-court__rim path {
+  fill: none;
+  stroke: var(--blk);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.ax-court__net line {
+  stroke: var(--blk);
+  stroke-width: 3;
+  opacity: 0.8;
+}
+.ax-shooter__fig line {
+  stroke: var(--blk);
+  stroke-width: 13;
+  stroke-linecap: round;
+}
+.ax-shooter__fig circle,
+.ax-shooter__ball {
+  fill: var(--blk);
+}
+.ax-shooter__shadow {
+  fill: rgba(20, 17, 0, 0.18);
+}
+.ax-ball__body {
+  fill: var(--blk);
+}
+.ax-ball__seams {
+  fill: none;
+  stroke: var(--yel);
+  stroke-width: 2;
+}
+.ax-ball__trail {
+  fill: none;
+  stroke: rgba(20, 17, 0, 0.2);
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ax-court__pop {
+  font-family: var(--anton);
+  font-size: 110px;
+  fill: var(--blk);
+  stroke: var(--yel);
+  stroke-width: 8;
+  paint-order: stroke;
+  text-anchor: middle;
+}
+.ax-court__hud {
+  position: absolute;
+  left: var(--pad);
+  bottom: var(--pad);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.ax-court__fg {
+  display: flex;
+  gap: 10px;
+  padding: 7px 12px;
+  background: var(--blk);
+  color: var(--yel);
+}
+.ax-court__btn {
+  padding: 6px 12px;
+  border: 2px solid var(--blk);
+  font-weight: 700;
+  text-transform: uppercase;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.ax-court__btn:hover {
+  background: var(--blk);
+  color: var(--yel);
+}
+.ax-court__last {
+  font-family: var(--anton);
+  font-size: 22px;
+  text-transform: uppercase;
+  animation: ax-pop 0.5s var(--ease-out) both;
+}
+.ax-court__last[data-kind="miss"] {
+  opacity: 0.55;
+}
+@keyframes ax-pop {
+  from {
+    transform: scale(1.6);
+    opacity: 0;
+  }
+}
+.ax-court__hint {
+  position: absolute;
+  right: var(--pad);
+  bottom: calc(var(--pad) + 8px);
+  font-size: 13px;
+  opacity: 0.7;
+}
+
+.ax-q1__more {
+  display: grid;
+  gap: clamp(60px, 8vw, 110px);
+  padding: clamp(60px, 8vw, 120px) var(--pad);
+  background: var(--blk);
+  color: #edeae2;
+}
+
+/* Lockers */
+.ax-lockers {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.ax-lockers__row {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  max-width: 1040px;
+  gap: 14px;
+  perspective: 1400px;
+}
+.ax-locker {
+  position: relative;
+  aspect-ratio: 3 / 5;
+  border-radius: 4px;
+  background: #050504;
+}
+.ax-locker__inside {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 4px;
+  background: var(--lc);
+  color: var(--li);
+  box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.45);
+  visibility: hidden;
+  transition: visibility 0s 0.7s;
+  cursor: pointer;
+}
+.ax-locker[data-open] .ax-locker__inside {
+  visibility: visible;
+  transition-delay: 0s;
+}
+.ax-locker__photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-radius: 2px;
+  background: rgba(0, 0, 0, 0.25);
+}
+.ax-locker__label {
+  margin-top: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.ax-locker__value {
+  font-family: var(--anton);
+  font-size: clamp(22px, 2.2vw, 34px);
+  line-height: 1;
+  text-transform: uppercase;
+}
+.ax-locker__why {
+  font-size: 13px;
+  opacity: 0.85;
+}
+.ax-locker__door {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 12px;
+  border: 2px solid #26282b;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #3a3d42, #5c6066 40%, #45484d);
+  box-shadow: inset 0 0 0 4px rgba(255, 255, 255, 0.04);
+  transform-origin: left center;
+  transition: transform 0.75s var(--ease-out);
+}
+.ax-locker__door:hover {
+  transform: rotateY(-8deg);
+}
+.ax-locker[data-open] .ax-locker__door {
+  transform: rotateY(-106deg);
+}
+.ax-locker__vents {
+  width: 60%;
+  height: 54px;
+  background: repeating-linear-gradient(#1d1f22 0 4px, transparent 4px 10px);
+}
+.ax-locker__plate {
+  display: flex;
+  gap: 6px;
+  padding: 4px 10px;
+  background: var(--yel);
+  color: var(--blk);
+  font-family: var(--anton);
+  font-size: clamp(14px, 1.4vw, 20px);
+  text-transform: uppercase;
+}
+.ax-locker__handle {
+  position: absolute;
+  right: 14px;
+  top: 48%;
+  width: 8px;
+  height: 54px;
+  border-radius: 3px;
+  background: #1d1f22;
+  box-shadow: 1px 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+/* ═════════════ Q2 Climbing ═════════════ */
+.ax-q2 {
+  background: #2b1e24;
+  color: #fff;
+}
+.ax-crag__pin {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+}
+.ax-crag__sky {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#4e3366 0%, #b9506a 32%, #f08a4c 58%, #ffc46b 82%);
+}
+.ax-crag__sun {
+  position: absolute;
+  left: 8%;
+  top: 44%;
+  width: 24vmin;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(#fff3c8, #ffc46b 55%, transparent 70%);
+}
+.ax-crag__svg {
+  position: absolute;
+  inset: 9% 0 0 0;
+  width: 100%;
+  height: 91%;
+  overflow: visible;
+}
+.ax-wall__far {
+  fill: #7a4e62;
+  opacity: 0.7;
+}
+.ax-wall__strata path {
+  fill: #7e4424;
+  opacity: 0.2;
+}
+.ax-wall__granite path {
+  fill: #9a928a;
+  opacity: 0.45;
+}
+.ax-wall__cracks path {
+  fill: none;
+  stroke: #4a2614;
+  stroke-width: 3;
+  opacity: 0.55;
+}
+.ax-wall__ledges path {
+  fill: none;
+  stroke: #ffd9a0;
+  stroke-width: 3;
+  stroke-linecap: round;
+  opacity: 0.6;
+}
+.ax-wall__lichen circle {
+  fill: #d8d08a;
+  opacity: 0.5;
+}
+.ax-wall__ground {
+  fill: #2b1e24;
+}
+.ax-wall__pines path {
+  fill: #24192a;
+}
+.ax-draw circle,
+.ax-chains circle {
+  fill: none;
+  stroke: #e8e2da;
+  stroke-width: 3;
+}
+.ax-draw line {
+  stroke: #cfc8bf;
+  stroke-width: 3;
+}
+.ax-draw ellipse {
+  fill: none;
+  stroke: #cfc8bf;
+  stroke-width: 2.5;
+}
+.ax-chains path {
+  fill: none;
+  stroke: #e8e2da;
+  stroke-width: 3;
+}
+.ax-draw[data-clipped] line,
+.ax-draw[data-clipped] ellipse,
+.ax-chains[data-clipped] circle,
+.ax-chains[data-clipped] path {
+  stroke: var(--yel);
+}
+.ax-rope {
+  fill: none;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ax-climber line,
+.ax-belayer line {
+  stroke: var(--blk);
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.ax-climber circle {
+  fill: var(--yel);
+  stroke: var(--blk);
+  stroke-width: 3;
+}
+.ax-belayer circle {
+  fill: var(--blk);
+}
+.ax-place {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.ax-place[data-on] {
+  opacity: 1;
+}
+.ax-place rect {
+  fill: var(--yel);
+  stroke: var(--blk);
+  stroke-width: 2;
+}
+.ax-place--a rect {
+  fill: #e0312b;
+}
+.ax-place text {
+  fill: var(--blk);
+  font-family: var(--anton);
+  font-size: 17px;
+  text-anchor: middle;
+  text-transform: uppercase;
+}
+.ax-place--a text {
+  fill: #fff;
+}
+.ax-climber__b,
+.ax-climber[data-pose="b"] .ax-climber__a {
+  display: none;
+}
+.ax-climber[data-pose="b"] .ax-climber__b {
+  display: inline;
+}
+.ax-crag__puff {
+  fill: #fff;
+  opacity: 0.85;
+}
+.ax-crag__pin .ax-qhead {
+  position: absolute;
+  inset: 0 0 auto 0;
+}
+.ax-crag__hud {
+  position: absolute;
+  right: var(--pad);
+  bottom: var(--pad);
+  z-index: 3;
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+.ax-crag__hud dt {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.ax-crag__hud dd {
+  margin: 0;
+  font-family: var(--anton);
+  font-size: clamp(30px, 3.4vw, 48px);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+.ax-crag__hint,
+.ax-gym__hint {
+  position: absolute;
+  left: var(--pad);
+  bottom: var(--pad);
+  z-index: 3;
+  font-size: 13px;
+  opacity: 0.85;
+}
+
+.ax-crag__more {
+  display: grid;
+  gap: clamp(70px, 9vw, 130px);
+  padding: clamp(70px, 9vw, 130px) var(--pad);
+  background:
+    radial-gradient(circle at 20% 30%, rgba(122, 74, 42, 0.12) 0 2px, transparent 3px) 0 0 / 23px 19px,
+    radial-gradient(circle at 70% 60%, rgba(255, 240, 210, 0.25) 0 1.5px, transparent 2.5px) 0 0 / 17px 21px,
+    #e7c08e;
+  color: #2b1408;
+}
+.ax-crag__more .ax-reel {
+  --yel: #2b1408;
+}
+
+/* Moves (hold cards, each with a climber doing the move on hover) */
+.ax-holds__row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+.ax-hold {
+  padding: 14px;
+  border-radius: 6px;
+  background: #d9a86c;
+  box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.08);
+}
+.ax-hold__art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 4px;
+  background: radial-gradient(circle at 30% 30%, #d49a5c, #b97b42);
+}
+.ax-hold__roof {
+  fill: #5c3519;
+}
+.ax-hold__slab {
+  fill: #cf9a62;
+}
+.ax-hold__grain {
+  fill: none;
+  stroke: rgba(92, 53, 25, 0.16);
+  stroke-width: 3;
+}
+
+/* The climber in each move: hidden until the card is hovered or tapped. */
+.ax-move {
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.ax-hold:hover .ax-move,
+.ax-hold:active .ax-move {
+  opacity: 1;
+}
+.ax-move line,
+.ax-move polyline {
+  fill: none;
+  stroke: #2b1408;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ax-move circle {
+  fill: #2b1408;
+}
+.ax-move,
+.ax-move * {
+  transform-box: view-box;
+}
+
+/* Bat hang and knee bar: swing down like a pendulum, then sway while hovered. */
+.ax-move--bat,
+.ax-move--kneebar .ax-move__part {
+  transition:
+    transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1),
+    opacity 0.2s;
+}
+.ax-move--bat {
+  transform: rotate(-85deg);
+  transform-origin: 50px 27px;
+}
+.ax-move--kneebar .ax-move__part {
+  transform: rotate(-100deg);
+  transform-origin: 46px 30px;
+}
+.ax-hold:hover :is(.ax-move--bat, .ax-move--kneebar .ax-move__part),
+.ax-hold:active :is(.ax-move--bat, .ax-move--kneebar .ax-move__part) {
+  transform: rotate(0deg);
+  animation: ax-bat-sway 2.6s ease-in-out 0.8s infinite;
+}
+@keyframes ax-bat-sway {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  30% {
+    rotate: 5deg;
+  }
+  70% {
+    rotate: -5deg;
+  }
+}
+
+/* Crimp deadpoint: the body pops up while the right arm reaches, with a slap at the top. */
+.ax-move--deadpoint .ax-move__part {
+  transform-origin: 56px 42px;
+}
+.ax-hold:hover .ax-move--deadpoint .ax-move__body,
+.ax-hold:active .ax-move--deadpoint .ax-move__body {
+  animation: ax-dp-rise 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+.ax-hold:hover .ax-move--deadpoint .ax-move__part,
+.ax-hold:active .ax-move--deadpoint .ax-move__part {
+  animation: ax-dp-reach 0.7s cubic-bezier(0.3, 0.7, 0.4, 1) both;
+}
+.ax-move__burst {
+  opacity: 0;
+}
+.ax-move__burst line,
+.ax-move__streaks line {
+  stroke: #fff8ec;
+  stroke-width: 2.5;
+}
+.ax-hold:hover .ax-move__burst,
+.ax-hold:active .ax-move__burst {
+  animation: ax-dp-burst 1s ease-out both;
+}
+@keyframes ax-dp-rise {
+  0% {
+    translate: 0 10px;
+  }
+  60% {
+    translate: 0 -3px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes ax-dp-reach {
+  0% {
+    rotate: 130deg;
+  }
+  60%,
+  100% {
+    rotate: 0deg;
+  }
+}
+@keyframes ax-dp-burst {
+  0%,
+  50% {
+    opacity: 0;
+  }
+  62% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Slab lache: fly across the slab on a dotted arc, catch, swing. */
+.ax-move__trail {
+  fill: none;
+  stroke: #fff8ec;
+  stroke-width: 2.5;
+  stroke-dasharray: 2 5;
+  stroke-linecap: round;
+  opacity: 0.85;
+}
+.ax-move--lache .ax-move__part {
+  transform-origin: 80px 32px;
+}
+.ax-move--dyno .ax-move__part {
+  transform-origin: 50px 22px;
+}
+.ax-hold:hover .ax-move--lache .ax-move__body,
+.ax-hold:active .ax-move--lache .ax-move__body {
+  animation: ax-lache-fly 0.7s ease-in-out both;
+}
+.ax-hold:hover :is(.ax-move--lache, .ax-move--dyno) .ax-move__part,
+.ax-hold:active :is(.ax-move--lache, .ax-move--dyno) .ax-move__part {
+  animation: ax-catch-swing 1.3s ease-in-out 0.65s both;
+}
+@keyframes ax-lache-fly {
+  0% {
+    translate: -58px 8px;
+  }
+  50% {
+    translate: -29px -14px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes ax-catch-swing {
+  0% {
+    rotate: 14deg;
+  }
+  35% {
+    rotate: -7deg;
+  }
+  65% {
+    rotate: 3deg;
+  }
+  100% {
+    rotate: 0deg;
+  }
+}
+
+/* Dyno: leap from the rail with speed lines, catch the jug, feet swing. */
+.ax-hold:hover .ax-move--dyno .ax-move__body,
+.ax-hold:active .ax-move--dyno .ax-move__body {
+  animation: ax-dyno-jump 0.65s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.ax-move__streaks {
+  opacity: 0;
+}
+.ax-hold:hover .ax-move__streaks,
+.ax-hold:active .ax-move__streaks {
+  animation: ax-streaks 0.8s ease-out both;
+}
+@keyframes ax-dyno-jump {
+  0% {
+    translate: 0 44px;
+  }
+  70% {
+    translate: 0 -5px;
+  }
+  100% {
+    translate: 0 0;
+  }
+}
+@keyframes ax-streaks {
+  0% {
+    opacity: 0;
+    translate: 0 -20px;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    translate: 0 6px;
+  }
+}
+.ax-hold__rock {
+  fill: #7a4a2a;
+}
+.ax-hold__shadow {
+  fill: #3b2112;
+}
+.ax-hold__lip {
+  fill: none;
+  stroke: #f2c58c;
+  stroke-width: 2;
+}
+.ax-hold__chalk {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 210 18;
+  opacity: 0.9;
+  transform: rotate(-8deg);
+  transform-origin: 50px 54px;
+}
+.ax-hold__name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 12px;
+  font-family: var(--anton);
+  font-size: 26px;
+  text-transform: uppercase;
+}
+.ax-hold__fav {
+  padding: 1px 6px;
+  background: var(--blk);
+  color: var(--yel);
+  font-size: 13px;
+}
+.ax-hold__line {
+  font-size: 14px;
+  opacity: 0.8;
+}
+.ax-holds__why {
+  max-width: 60ch;
+  margin-top: 20px;
+}
+
+/* Grade ladders */
+.ax-ladders__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: clamp(32px, 5vw, 72px);
+}
+.ax-ladder__cols {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+.ax-ladder__name {
+  margin-bottom: 10px;
+  font-family: var(--anton);
+  font-size: 30px;
+  text-transform: uppercase;
+}
+.ax-ladder__name span {
+  font-family: var(--mono);
+  font-size: 12px;
+  opacity: 0.6;
+}
+.ax-ladder__rungs {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: 230px;
+  padding: 6px 10px;
+  border-inline: 6px solid #2b1408;
+}
+.ax-rung {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 4px 10px;
+  border-bottom: 2px solid rgba(43, 20, 8, 0.3);
+  font-family: var(--mono);
+  font-size: 14px;
+}
+.ax-rung > span,
+.ax-rung__tag {
+  position: relative;
+  z-index: 1;
+}
+.ax-rung em {
+  font-size: 0.85em;
+  font-style: normal;
+  opacity: 0.7;
+}
+.ax-rung__fill {
+  position: absolute;
+  inset: 0;
+  background: #2b1408;
+  transform-origin: left;
+}
+.ax-rung[data-done] {
+  color: var(--yel);
+}
+.ax-rung[data-max] {
+  outline: 3px solid var(--blk);
+  outline-offset: 2px;
+}
+.ax-rung__tag {
+  padding: 0 6px;
+  background: var(--yel);
+  color: var(--blk);
+  font-family: var(--anton);
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+/* ═════════════ Q3 Lifting ═════════════ */
+.ax-q3 {
+  background: #151516;
+  color: #edeae2;
+}
+.ax-gym__pin {
+  position: relative;
+  height: 100svh;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 28%, #2c2c2e, #151516 70%);
+}
+/* Rubber floor tiles. */
+.ax-gym__pin::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 16%;
+  background:
+    radial-gradient(circle, rgba(255, 255, 255, 0.07) 0 1px, transparent 1.5px) 0 0 / 9px 7px,
+    linear-gradient(90deg, rgba(0, 0, 0, 0.5) 0 2px, transparent 2px) 0 0 / 25% 100%,
+    #1b1b1c;
+}
+.ax-gym__svg {
+  position: absolute;
+  inset: auto 0 4% 0;
+  z-index: 1;
+  width: 100%;
+  height: 74%;
+}
+.ax-platform__rubber {
+  fill: #0e0e0f;
+}
+.ax-platform__wood {
+  fill: #6b4a2b;
+}
+.ax-lifter polyline {
+  fill: none;
+  stroke: #edeae2;
+  stroke-width: 20;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ax-lifter .ax-lifter__arm-l,
+.ax-lifter .ax-lifter__arm-r {
+  stroke-width: 15;
+}
+.ax-lifter polygon,
+.ax-lifter circle {
+  fill: #edeae2;
+  stroke: #edeae2;
+  stroke-width: 10;
+  stroke-linejoin: round;
+}
+.ax-barbell__shaft {
+  fill: #bfc3c7;
+}
+.ax-barbell__sleeve {
+  fill: #9da2a8;
+}
+.ax-barbell__collar {
+  fill: var(--yel);
+}
+.ax-plate rect {
+  fill: #0b0b0b;
+  stroke: #000;
+}
+.ax-plate .ax-plate__rim {
+  fill: none;
+  stroke: var(--yel);
+  stroke-width: 2;
+}
+.ax-gym__chalk circle {
+  fill: #fff;
+}
+.ax-gym__weight {
+  position: absolute;
+  right: var(--pad);
+  top: calc(var(--pad) + 60px);
+  z-index: 3;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-family: var(--anton);
+  color: var(--yel);
+}
+.ax-gym__weight b {
+  font-size: clamp(64px, 11vw, 190px);
+  font-weight: 400;
+  line-height: 0.9;
+  font-variant-numeric: tabular-nums;
+}
+.ax-gym__weight span {
+  font-size: clamp(22px, 3vw, 48px);
+  text-transform: uppercase;
+}
+.ax-gym__stamp {
+  position: absolute;
+  left: 50%;
+  top: 30%;
+  z-index: 3;
+  margin-left: -130px;
+  width: 260px;
+  padding: 10px 16px;
+  border: 5px solid var(--yel);
+  color: var(--yel);
+  font-family: var(--anton);
+  font-size: 44px;
+  line-height: 1;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  rotate: -8deg;
+}
+.ax-gym__stamp span {
+  display: block;
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.ax-gym__more {
+  display: grid;
+  gap: clamp(60px, 8vw, 110px);
+  padding: clamp(70px, 9vw, 130px) var(--pad);
+}
+
+/* PR board: black and yellow, like the scoreboard */
+.ax-board__rows {
+  margin-top: 10px;
+}
+.ax-board__row,
+.ax-board__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.ax-board__row {
+  padding: 7px 0;
+  border-bottom: 1px solid #2d2d30;
+}
+.ax-board__row span {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.75;
+}
+.ax-board__row b,
+.ax-board__total b {
+  font-family: var(--anton);
+  font-size: clamp(24px, 2.2vw, 30px);
+  font-weight: 400;
+  line-height: 1;
+}
+.ax-board__row b {
+  color: var(--yel);
+}
+.ax-board small {
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: 0.7;
+}
+.ax-board__total {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 3px;
+  background: var(--yel);
+  color: var(--blk);
+}
+.ax-board__total span {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ax-gym__cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.ax-gym__cards > .ax-card {
+  display: flex;
+  flex-direction: column;
+}
+.ax-gym__cards .ax-split + .ax-card__note {
+  margin-top: auto;
+  padding-top: 16px;
+}
+.ax-split {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+  margin-top: 12px;
+}
+.ax-split__day {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 2px;
+  border-radius: 3px;
+  background: #29292b;
+  text-align: center;
+}
+.ax-split__day span {
+  font-family: var(--mono);
+  font-size: 11px;
+  opacity: 0.6;
+}
+.ax-split__day b {
+  font-size: 13px;
+}
+.ax-split__day i {
+  font-size: 9px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.ax-split__day[data-rest] {
+  opacity: 0.5;
+}
+.ax-split__day[data-today] {
+  background: var(--yel);
+  color: var(--blk);
+  opacity: 1;
+}
+.ax-inspo__photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  margin-bottom: 14px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #29292b;
+}
+
+/* ═════════════ Q4 The bench ═════════════ */
+.ax-q4 {
+  padding-bottom: clamp(70px, 9vw, 130px);
+  background:
+    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.025) 0 2px, transparent 2px 120px),
+    #17130f;
+  color: #edeae2;
+}
+.ax-q4__lede {
+  margin-top: 10px;
+  padding: 0 var(--pad);
+  font-size: 18px;
+  opacity: 0.75;
+}
+.ax-rack {
+  position: relative;
+  margin: 60px var(--pad) 80px;
+}
+.ax-rack__rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10px;
+  height: 10px;
+  border-radius: 5px;
+  background: linear-gradient(#d9dde2, #8d939a);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+.ax-rack__row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 14px;
+}
+.ax-rack__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 14px;
+}
+.ax-rack__hook {
+  position: relative;
+  z-index: 2;
+  width: 14px;
+  height: 30px;
+  margin-bottom: -8px;
+  border: 4px solid #aab0b6;
+  border-top: 0;
+  border-radius: 0 0 10px 10px;
+}
+.ax-jersey {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 200 / 240;
+  transform-origin: 50% 0;
+}
+.ax-jersey:hover,
+.ax-jersey:focus-visible {
+  animation: ax-swing 1.6s ease-in-out infinite;
+}
+@keyframes ax-swing {
+  0%,
+  100% {
+    rotate: -4deg;
+  }
+  50% {
+    rotate: 4deg;
+  }
+}
+.ax-jersey__shape {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 12px 14px rgba(0, 0, 0, 0.45));
+}
+.ax-jersey__shape path {
+  fill: var(--jc);
+  stroke: rgba(0, 0, 0, 0.25);
+  stroke-width: 2;
+}
+.ax-jersey__shape .ax-jersey__trim {
+  fill: none;
+  stroke: var(--ji);
+  stroke-width: 5;
+  opacity: 0.5;
+}
+.ax-jersey__name {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 22%;
+  color: var(--ji);
+  font-family: var(--anton);
+  font-size: clamp(10px, 1vw, 15px);
+  line-height: 1.05;
+  text-align: center;
+  text-transform: uppercase;
+}
+.ax-jersey__num {
+  position: absolute;
+  inset: 40% 0 auto 0;
+  color: var(--ji);
+  font-family: var(--anton);
+  font-size: clamp(36px, 5vw, 84px);
+  line-height: 1;
+  text-align: center;
+}
+.ax-jersey__tag {
+  margin-top: 12px;
+  font-size: 13px;
+  text-align: center;
+  opacity: 0.65;
+}
+
+/* Takeover */
+.ax-to {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: grid;
+  place-items: center;
+  background: var(--jc);
+  color: var(--blk, #141100);
+}
+.ax-to__body {
+  position: relative;
+  z-index: 1;
+  width: min(1080px, 92vw);
+  max-height: 86svh;
+  overflow: auto;
+  border-radius: 10px;
+}
+.ax-to__card {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #fffdf6;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  color: #141100;
+  animation: ax-card-in 0.45s var(--ease-out);
+}
+@keyframes ax-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+.ax-to__hero {
+  position: relative;
+  min-height: 440px;
+  background: var(--jc);
+}
+.ax-to__info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: clamp(22px, 3vw, 40px);
+}
+.ax-to__num {
+  font-family: var(--f-career), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.ax-to__title {
+  font-family: var(--f-athletics), Impact, sans-serif;
+  font-size: clamp(44px, 6vw, 90px);
+  font-weight: 400;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+.ax-to__tagline {
+  font-size: 18px;
+}
+.ax-to__facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+}
+.ax-to__facts div {
+  padding-left: 10px;
+  border-left: 4px solid var(--jc);
+}
+.ax-to__facts dt {
+  font-family: var(--f-career), monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.ax-to__facts dd {
+  margin: 0;
+  font-weight: 600;
+}
+.ax-to__photos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 4px;
+}
+.ax-to__photo {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--jc);
+}
+.ax-to__nav {
+  position: fixed;
+  right: var(--pad);
+  bottom: var(--pad);
+  z-index: 2;
+  display: flex;
+  gap: 8px;
+}
+.ax-to__btn {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #141100;
+  color: #ffd21f;
+  font-size: 22px;
+  line-height: 1;
+  transition: transform 0.3s var(--ease-out);
+}
+.ax-to__btn:hover {
+  transform: scale(1.08);
+}
+.ax-to__close {
+  position: fixed;
+  top: var(--pad);
+  right: var(--pad);
+  z-index: 2;
+  font-size: 30px;
+}
+
+/* Sport skins */
+.ax-skin {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.ax-skin__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.ax-skin__line {
+  stroke: #fff;
+  stroke-width: 8;
+  opacity: 0.8;
+}
+
+.ax-skin--track {
+  background: linear-gradient(#e86a4f, #c8442f 40%);
+}
+.ax-skin__lanes {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: -10%;
+  display: grid;
+  grid-template-rows: repeat(8, 1fr);
+  height: 85%;
+  background: repeating-linear-gradient(#c8442f 0 calc(12.5% - 4px), #fff calc(12.5% - 4px) 12.5%);
+  transform: perspective(900px) rotateX(58deg);
+  transform-origin: bottom;
+}
+.ax-skin__lanes span {
+  align-self: center;
+  padding-left: 32%;
+  color: rgba(255, 255, 255, 0.85);
+  font-family: var(--f-athletics), Impact, sans-serif;
+  font-size: clamp(40px, 6vw, 90px);
+  line-height: 1;
+}
+
+.ax-skin--ultimate {
+  background: repeating-linear-gradient(90deg, #3f8f4e 0 120px, #47995a 120px 240px);
+}
+.ax-skin__flight {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 5;
+  stroke-dasharray: 16 18;
+  opacity: 0.9;
+  animation: ax-dash 2.4s linear infinite;
+}
+@keyframes ax-dash {
+  to {
+    stroke-dashoffset: -68;
+  }
+}
+.ax-skin__disc {
+  fill: #fff;
+}
+
+.ax-skin--volleyball {
+  background:
+    radial-gradient(circle at 84% 14%, #fff6c9 0 46px, rgba(255, 246, 201, 0.35) 48px 70px, transparent 72px),
+    linear-gradient(#6fc3ee, #c6ebfa 72%);
+}
+/* Sand dunes along the bottom. */
+.ax-skin--volleyball::before {
+  content: "";
+  position: absolute;
+  left: -6%;
+  right: -6%;
+  bottom: 0;
+  height: 34%;
+  border-radius: 55% 45% 0 0 / 44px 30px 0 0;
+  background:
+    radial-gradient(circle, rgba(140, 100, 40, 0.3) 0 1px, transparent 1.5px) 0 0 / 7px 9px,
+    linear-gradient(#f0d9a6, #dcb877);
+}
+.ax-skin__ball circle {
+  fill: #fff;
+  stroke: #2a5bd7;
+  stroke-width: 4;
+}
+.ax-skin__ball path {
+  fill: none;
+  stroke: #2a5bd7;
+  stroke-width: 4;
+}
+
+.ax-skin--sunday-league {
+  background: repeating-linear-gradient(90deg, #2e7d32 0 8%, #388e3c 8% 16%);
+}
+.ax-skin__pitch * {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 6;
+  opacity: 0.85;
+}
+
+.ax-skin--equestrian {
+  background: linear-gradient(#a3d6f2 0 58%, #5e9e3e 58%);
+}
+.ax-skin__fence rect,
+.ax-skin__jump rect {
+  fill: #fff;
+}
+.ax-skin__jump .ax-skin__pole {
+  fill: #e0312b;
+}
+
+.ax-skin--swimming {
+  background: linear-gradient(#5cc7f2, #1e6fd9 45%, #0c3c8c);
+}
+.ax-skin__caustics {
+  position: absolute;
+  inset: -50%;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.28) 0 6%, transparent 8%) 0 0 / 180px 140px,
+    radial-gradient(circle at 70% 60%, rgba(255, 255, 255, 0.2) 0 5%, transparent 7%) 0 0 / 140px 120px;
+  filter: blur(5px);
+  mix-blend-mode: screen;
+  animation: ax-caustics 16s linear infinite;
+}
+.ax-skin__caustics--b {
+  animation-duration: 23s;
+  animation-direction: reverse;
+  opacity: 0.7;
+  background-size:
+    220px 160px,
+    170px 150px;
+}
+@keyframes ax-caustics {
+  to {
+    transform: translate(180px, 140px);
+  }
+}
+.ax-skin__rope {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 22%;
+  height: 14px;
+  border-radius: 7px;
+  background: repeating-linear-gradient(90deg, #e0312b 0 28px, #fff 28px 56px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+.ax-skin__swimmer {
+  position: absolute;
+  top: 9%;
+  left: 0;
+  width: 240px;
+  animation: ax-swim 14s linear infinite;
+}
+.ax-skin__swimmer line {
+  stroke: #0b2a5e;
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+.ax-skin__swimmer circle {
+  fill: #0b2a5e;
+}
+.ax-skin__stroke-arm {
+  transform-origin: 154px 30px;
+  animation: ax-stroke 1.1s ease-in-out infinite;
+}
+@keyframes ax-swim {
+  from {
+    translate: -260px 0;
+  }
+  to {
+    translate: calc(100vw + 40px) 0;
+  }
+}
+@keyframes ax-stroke {
+  50% {
+    rotate: 160deg;
+  }
+}
+.ax-skin__bubble {
+  position: absolute;
+  bottom: -30px;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  border-radius: 50%;
+  animation: ax-bubble linear infinite;
+}
+@keyframes ax-bubble {
+  to {
+    transform: translateY(-115svh) translateX(20px);
+  }
+}
+.ax-skin__floor-t {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 34px;
+  height: 30%;
+  translate: -50% 0;
+  background: rgba(11, 42, 94, 0.6);
+}
+.ax-skin__floor-t::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60px;
+  width: 154px;
+  height: 34px;
+  background: inherit;
+}
+
+.ax-skin--golf {
+  background: repeating-linear-gradient(135deg, #4c9a3f 0 90px, #56a848 90px 180px);
+}
+.ax-skin__green {
+  fill: #6cc05a;
+}
+.ax-skin__bunker {
+  fill: #ead9a6;
+}
+.ax-skin__pin {
+  stroke: #fff;
+  stroke-width: 5;
+}
+.ax-skin__flag {
+  fill: #e0312b;
+}
+.ax-skin__cup {
+  fill: #1a1a1a;
+}
+
+/* Athletes along the bottom of each takeover, below the card */
+.ax-people {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: clamp(130px, 21svh, 230px);
+}
+.ax-fig polyline,
+.ax-fig line {
+  fill: none;
+  stroke: #141100;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ax-fig circle {
+  fill: #141100;
+}
+.ax-fig .ax-fig__thin {
+  stroke-width: 4;
+}
+.ax-fig .ax-fig__ball {
+  fill: #fff;
+  stroke: #141100;
+  stroke-width: 3;
+}
+.ax-fig__shadow {
+  fill: rgba(0, 0, 0, 0.18);
+}
+.ax-people .ax-skin__flight {
+  stroke-width: 3;
+  stroke-dasharray: 8 10;
+}
+.ax-hurdle line {
+  stroke: #f4f1ea;
+  stroke-width: 6;
+}
+.ax-hurdle rect {
+  fill: #f4f1ea;
+}
+.ax-hurdle .ax-hurdle__stripe {
+  fill: #141100;
+}
+.ax-vnet line {
+  stroke: rgba(20, 17, 0, 0.6);
+  stroke-width: 1.5;
+}
+.ax-vnet .ax-vnet__post {
+  stroke: #141100;
+  stroke-width: 8;
+}
+.ax-vnet__tape {
+  fill: #fff;
+}
+.ax-goal polyline {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 8;
+  stroke-linejoin: round;
+}
+.ax-goal__net {
+  stroke: rgba(255, 255, 255, 0.55);
+  stroke-width: 1.5;
+}
+.ax-jump line {
+  stroke: #fff;
+  stroke-width: 8;
+}
+.ax-jump .ax-jump__pole {
+  stroke: #e0312b;
+  stroke-width: 7;
+  stroke-dasharray: 20 14;
+}
+.ax-horse .ax-horse__body {
+  stroke-width: 26;
+}
+.ax-horse .ax-horse__neck {
+  stroke-width: 16;
+}
+.ax-horse .ax-horse__head {
+  stroke-width: 13;
+}
+.ax-horse .ax-horse__leg {
+  stroke-width: 8;
+}
+.ax-horse .ax-horse__tail {
+  stroke-width: 6;
+}
+.ax-horse .ax-horse__rider {
+  stroke-width: 9;
+}
+
+/* ═════════════ Phones ═════════════ */
+@media (max-width: 760px) {
+  .ax-sb {
+    top: calc(var(--pad) + 34px);
+    gap: 8px;
+    padding: 5px 8px;
+  }
+  .ax-sb__team {
+    display: none;
+  }
+  .ax-sb__digits,
+  .ax-sb__clock {
+    font-size: 15px;
+  }
+  .ax-sb__q {
+    padding: 2px 5px;
+    font-size: 11px;
+  }
+  .ax-qhead {
+    padding-top: calc(var(--pad) + 96px);
+  }
+  .ax-qhead__title {
+    font-size: clamp(48px, 15vw, 90px);
+  }
+  .ax-court__hud {
+    right: var(--pad);
+  }
+  .ax-court__hint {
+    display: none;
+  }
+  .ax-court__pop {
+    font-size: 90px;
+  }
+  .ax-lockers__row,
+  .ax-holds__row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ax-crag__hud {
+    bottom: calc(var(--pad) + 30px);
+  }
+  .ax-gym__cards {
+    grid-template-columns: 1fr;
+  }
+  .ax-ladder,
+  .ax-ladder__cols {
+    width: 100%;
+  }
+  .ax-ladder__rungs {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    padding-inline: 4px;
+  }
+  .ax-rung {
+    padding-inline: 6px;
+    font-size: 12px;
+  }
+  .ax-gym__weight {
+    top: auto;
+    right: var(--pad);
+    bottom: 64%;
+  }
+  .ax-gym__svg {
+    height: 56%;
+  }
+  .ax-gym__stamp {
+    top: 38%;
+    width: 220px;
+    margin-left: -110px;
+    font-size: 34px;
+  }
+  .ax-rack {
+    margin-inline: 0;
+  }
+  .ax-rack__row {
+    display: flex;
+    gap: 16px;
+    padding: 0 var(--pad) 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .ax-rack__slot {
+    flex: 0 0 44vw;
+    scroll-snap-align: center;
+  }
+  .ax-jersey__name {
+    font-size: 12px;
+  }
+  .ax-jersey__num {
+    font-size: 54px;
+  }
+  .ax-people {
+    height: 84px;
+  }
+  .ax-to__card {
+    grid-template-columns: 1fr;
+  }
+  .ax-to__hero {
+    min-height: 220px;
+  }
+  .ax-to__body {
+    max-height: 78svh;
+    margin-top: 40px;
+  }
+  .ax-to__btn {
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* ═════════════ Reduced motion ═════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .ax-reel__dot,
+  .ax-jersey:hover,
+  .ax-jersey:focus-visible,
+  .ax-court__last,
+  .ax-to__card,
+  .ax-skin__flight,
+  .ax-skin__caustics,
+  .ax-skin__swimmer,
+  .ax-skin__stroke-arm,
+  .ax-skin__bubble {
+    animation: none;
+  }
+  .ax-skin__bubble {
+    display: none;
+  }
+  .ax-locker__door,
+  .ax-move,
+  .ax-move * {
+    transition: none !important;
+    animation: none !important;
+  }
+  .ax-crag__hint,
+  .ax-gym__hint {
+    display: none;
+  }
+}

@@ -1,0 +1,1508 @@
+/* ═════════════════════════ Friends: AZ's Funland ═════════════════════════ */
+.fr,
+.fr-to {
+  --orange: #ff7a1a;
+  --plum: #7a1f4f;
+  --night: #14123a;
+  --deep: #0b0a24;
+  --bulb: #ffe27a;
+  --red: #e8323c;
+  --teal: #1fb5a8;
+  --cream: #fff4e0;
+  --ink: #1f0c00;
+  --bowlby: var(--f-friends), Impact, sans-serif;
+  --hand: var(--f-hand), cursive;
+  position: relative;
+  background: var(--deep);
+  color: var(--cream);
+  overflow-x: clip;
+}
+
+/* The sky is one long dusk → night gradient. Each section paints its own
+   stretch, and the stops meet exactly at the seams. */
+.fr-hero {
+  position: relative;
+  min-height: 100svh;
+  background: linear-gradient(180deg, var(--night) 0%, #2a1748 34%, var(--plum) 62%, #c8432e 86%, var(--orange) 100%);
+}
+.fr-zone {
+  position: relative;
+  padding: clamp(90px, 12vh, 140px) var(--pad) clamp(40px, 6vh, 80px);
+}
+.fr-zone--thrill {
+  background: linear-gradient(180deg, var(--orange) 0%, #c8432e 18%, var(--plum) 62%, #2e1238 100%);
+}
+.fr-zone--midway {
+  background: linear-gradient(180deg, #2e1238 0%, #25174a 45%, var(--night) 100%);
+}
+.fr-zone--big4 {
+  background: linear-gradient(180deg, var(--night) 0%, var(--deep) 100%);
+}
+.fr-booth {
+  position: relative;
+  background: var(--deep);
+}
+
+/* Layers: section skies (no z-index) < dots + firework canvas (1) < park
+   content (2) < smoke (3) < ticket (50). Sections stay unstacked so their
+   children share one stacking context with the canvas. */
+.fr::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(255, 244, 224, 0.9) 0 1.1px, transparent 1.6px) 0 0 / 14px 14px;
+  opacity: 0.05;
+}
+.fr-sky {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.fr-zone > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ───────────── Hero ───────────── */
+.fr-hero {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 0.6em;
+  overflow: clip;
+}
+.fr-hero__title {
+  position: relative;
+  z-index: 2;
+  margin: 0;
+  margin-top: -8vh;
+  font-family: var(--bowlby);
+  font-weight: 400;
+  font-size: clamp(64px, 16vw, 290px);
+  line-height: 0.8;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  color: var(--cream);
+}
+.fr-hero__word {
+  position: relative;
+  display: inline-block;
+  padding-block: 0.06em;
+}
+.fr-hero__word .ch {
+  display: inline-block;
+}
+.fr-hero__shadow {
+  position: absolute;
+  inset: 0;
+  translate: 0.04em 0.04em;
+  color: var(--red);
+  padding-block: 0.06em;
+}
+.fr-hero__kicker {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 0.8em;
+  margin: 0;
+  font-family: var(--bowlby);
+  font-size: clamp(13px, 1.3vw, 20px);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bulb);
+}
+.fr-hero__burst {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: min(70vw, 680px);
+  translate: -50% -56%;
+  stroke: var(--bulb);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  opacity: 0.4;
+}
+.fr-hero__skyline {
+  position: absolute;
+  inset: auto 0 0 0;
+  z-index: 2;
+  width: 100%;
+  height: clamp(120px, 22vh, 240px);
+}
+.fr-hero__far {
+  fill: #6e2340;
+  stroke: #6e2340;
+  opacity: 0.85;
+}
+.fr-hero__bulbs circle {
+  fill: var(--bulb);
+  animation: fr-twinkle 2.1s ease-in-out infinite alternate;
+}
+@keyframes fr-twinkle {
+  from {
+    opacity: 0.35;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.fr-hero__smoke {
+  position: absolute;
+  inset: auto -10% 0 -10%;
+  z-index: 3;
+  height: 22vh;
+  pointer-events: none;
+}
+.fr-hero__smoke i {
+  position: absolute;
+  bottom: -30%;
+  width: 60%;
+  height: 120%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255, 220, 200, 0.22), transparent);
+  filter: blur(8px);
+  animation: fr-drift 18s ease-in-out infinite alternate;
+}
+.fr-hero__smoke i:nth-child(1) {
+  left: 0;
+}
+.fr-hero__smoke i:nth-child(2) {
+  left: 30%;
+  animation-duration: 24s;
+  animation-delay: -6s;
+}
+.fr-hero__smoke i:nth-child(3) {
+  left: 55%;
+  animation-duration: 21s;
+  animation-delay: -11s;
+}
+@keyframes fr-drift {
+  to {
+    translate: 12% -8%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-hero__bulbs circle,
+  .fr-hero__smoke i {
+    animation: none;
+  }
+}
+
+.fr-zone__title {
+  margin: 0 0 0.2em;
+  font-family: var(--bowlby);
+  font-size: clamp(40px, 6.4vw, 104px);
+  font-weight: 400;
+  line-height: 0.92;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  text-align: center;
+  text-shadow: 0.05em 0.05em 0 var(--red);
+}
+.fr-zone__blurb {
+  margin: 0 auto 2.4em;
+  max-width: 40ch;
+  text-align: center;
+  font-size: clamp(15px, 1.2vw, 18px);
+  opacity: 0.8;
+}
+
+/* ───────────── Figures ───────────── */
+.fr-fig {
+  color: var(--cream);
+}
+.fr-fig polyline {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 10;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fr-fig circle {
+  fill: currentColor;
+}
+
+/* ───────────── Ticket ───────────── */
+.fr-ticket {
+  position: fixed;
+  right: var(--pad);
+  bottom: var(--pad);
+  z-index: 75;
+  display: grid;
+  gap: 6px;
+  padding: 10px 16px 10px 22px;
+  background: var(--cream);
+  color: var(--ink);
+  border-radius: 4px;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
+  rotate: -3deg;
+  /* Perforated left edge. */
+  mask: radial-gradient(circle at 0 50%, transparent 4px, #000 4.5px) 0 0 / 100% 12px;
+  transition:
+    opacity 0.35s ease,
+    translate 0.35s ease;
+}
+.fr-ticket[data-hidden] {
+  opacity: 0;
+  translate: 0 20px;
+  pointer-events: none;
+}
+.fr-ticket__head {
+  font-family: var(--bowlby);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--red);
+  border-bottom: 1.5px dashed rgba(31, 12, 0, 0.35);
+  padding-bottom: 4px;
+}
+.fr-ticket__count {
+  font-size: 13px;
+  font-weight: 600;
+}
+.fr-ticket__count b {
+  font-family: var(--bowlby);
+  font-weight: 400;
+  font-size: 16px;
+}
+.fr-ticket__holes {
+  display: grid;
+  grid-template-columns: repeat(12, 8px);
+  gap: 3px;
+}
+.fr-ticket__holes i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(31, 12, 0, 0.35);
+}
+.fr-ticket__holes i[data-punched] {
+  background: var(--deep);
+  border-color: var(--deep);
+}
+
+@media (max-width: 760px) {
+  .fr-ticket {
+    padding: 8px 12px 8px 18px;
+  }
+  .fr-ticket__holes {
+    grid-template-columns: repeat(12, 6px);
+    gap: 2px;
+  }
+  .fr-ticket__holes i {
+    width: 6px;
+    height: 6px;
+  }
+}
+
+/* ───────────── Park ───────────── */
+.fr-zone__scenery {
+  position: absolute !important;
+  inset: auto 0 0 0;
+  z-index: 0 !important;
+  pointer-events: none;
+}
+.fr-hill {
+  display: block;
+  width: 100%;
+  height: clamp(160px, 26vw, 360px);
+  fill: #2e1238;
+}
+.fr-lot {
+  height: clamp(70px, 9vw, 120px);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 46px, rgba(255, 226, 122, 0.25) 46px 70px) center 50% / 100% 3px no-repeat,
+    linear-gradient(180deg, #120f30, var(--deep));
+  border-top: 2px solid rgba(255, 244, 224, 0.08);
+}
+.fr-zone--midway .fr-zone__scenery {
+  inset: clamp(150px, 16vw, 230px) 0 auto 0;
+}
+.fr-lights {
+  display: block;
+  width: 100%;
+  height: 90px;
+}
+.fr-lights path {
+  fill: none;
+  stroke: rgba(255, 244, 224, 0.35);
+  stroke-width: 2;
+  vector-effect: non-scaling-stroke;
+}
+.fr-lights circle {
+  fill: var(--bulb);
+  filter: drop-shadow(0 0 6px rgba(255, 226, 122, 0.9));
+  animation: fr-twinkle 1.6s ease-in-out infinite alternate;
+}
+.fr-zone--midway {
+  padding-bottom: clamp(60px, 8vw, 120px);
+}
+.fr-zone--midway::after {
+  /* Boardwalk */
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: clamp(60px, 7vw, 100px);
+  background: repeating-linear-gradient(90deg, #2a1a2e 0 38px, #22152a 38px 40px);
+  border-top: 3px solid #3a2440;
+}
+
+.fr-zone__rides {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(12px, 2vw, 32px);
+  max-width: 1500px;
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+.fr-ride {
+  display: grid;
+  justify-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.fr-ride__art {
+  display: block;
+  width: 100%;
+  aspect-ratio: 400 / 320;
+  transition: translate 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.fr-ride:hover .fr-ride__art,
+.fr-ride:focus-visible .fr-ride__art {
+  translate: 0 -6px;
+}
+.fr-ride:focus-visible {
+  outline: none;
+}
+.fr-ride:focus-visible .fr-sign {
+  outline: 3px solid var(--bulb);
+  outline-offset: 4px;
+}
+
+/* Marquee sign: dim bulbs until you point at it. */
+.fr-sign {
+  --bulbs: rgba(255, 226, 122, 0.28);
+  position: relative;
+  display: grid;
+  gap: 4px;
+  max-width: 100%;
+  padding: 10px 16px 9px;
+  border-radius: 10px;
+  background: #24113a;
+  border: 3px solid #3c1d52;
+  box-shadow: inset 0 0 0 4px #24113a;
+  text-align: center;
+  transition:
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+.fr-sign::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 7px;
+  background:
+    radial-gradient(circle, var(--bulbs) 0 2.4px, transparent 3px) 0 0 / 14px 100% repeat-x,
+    radial-gradient(circle, var(--bulbs) 0 2.4px, transparent 3px) 7px 0 / 14px 100% repeat-x;
+  background-size: 14px 8px;
+  background-position:
+    0 0,
+    7px 100%;
+  pointer-events: none;
+}
+.fr-ride:hover .fr-sign,
+.fr-ride:focus-visible .fr-sign {
+  --bulbs: #ffe27a;
+  border-color: var(--bulb);
+  box-shadow:
+    inset 0 0 0 4px #24113a,
+    0 0 26px rgba(255, 226, 122, 0.45);
+}
+.fr-ride:hover .fr-sign::before,
+.fr-ride:focus-visible .fr-sign::before {
+  animation: fr-chase 0.5s steps(2) infinite;
+}
+@keyframes fr-chase {
+  to {
+    background-position:
+      14px 0,
+      -7px 100%;
+  }
+}
+.fr-sign__name {
+  font-family: var(--bowlby);
+  font-size: clamp(13px, 1.15vw, 18px);
+  line-height: 1.1;
+  color: var(--cream);
+  text-wrap: balance;
+}
+.fr-ride:hover .fr-sign__name,
+.fr-ride:focus-visible .fr-sign__name {
+  color: var(--bulb);
+  text-shadow: 0 0 12px rgba(255, 226, 122, 0.6);
+}
+.fr-sign__activity {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 244, 224, 0.7);
+}
+
+/* ───────────── Ride artwork ───────────── */
+.fr-art {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.fr-art__steel {
+  stroke: var(--cream);
+  stroke-width: 4;
+  stroke-linecap: round;
+  fill: none;
+}
+.fr-art__thin {
+  stroke-width: 2;
+  opacity: 0.75;
+}
+.fr-art__pole {
+  stroke: #d9c9a8;
+  stroke-width: 3;
+}
+.fr-art__red {
+  fill: var(--red);
+}
+.fr-art__teal {
+  fill: var(--teal);
+}
+.fr-art__cream {
+  fill: var(--cream);
+}
+.fr-art__plum {
+  fill: #5a1f4f;
+}
+.fr-art__ink {
+  fill: #0e0b22;
+}
+.fr-art__floor {
+  fill: #2b2056;
+  stroke: rgba(255, 244, 224, 0.2);
+  stroke-width: 2;
+}
+.fr-art__bulb {
+  fill: var(--bulb);
+  filter: drop-shadow(0 0 3px rgba(255, 226, 122, 0.9));
+}
+.fr-art__bulbfill {
+  fill: var(--bulb);
+}
+.fr-art__label {
+  font-family: var(--bowlby);
+  font-size: 18px;
+  fill: var(--bulb);
+}
+.fr-coaster__track {
+  fill: none;
+  stroke: var(--red);
+  stroke-width: 7;
+  stroke-linejoin: round;
+}
+.fr-coaster__ties {
+  fill: none;
+  stroke: var(--cream);
+  stroke-width: 3;
+  stroke-dasharray: 2 9;
+}
+.fr-bumper__spark {
+  fill: var(--bulb);
+  opacity: 0;
+}
+
+@media (max-width: 760px) {
+  .fr-zone__rides {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 78vw;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--pad) * -1);
+    padding: 8px var(--pad) 16px;
+    scroll-padding-inline: var(--pad);
+    scrollbar-width: none;
+  }
+  .fr-zone__rides > li {
+    scroll-snap-align: start;
+  }
+  .fr-sign__name {
+    font-size: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fr-lights circle,
+  .fr-ride:hover .fr-sign::before {
+    animation: none;
+  }
+}
+.fr-coaster {
+  overflow: hidden;
+}
+.fr-rider__up {
+  opacity: 0;
+}
+.is-cheer .fr-rider__up {
+  opacity: 1;
+}
+.is-cheer .fr-rider__down {
+  opacity: 0;
+}
+.fr-drop__bulb {
+  animation: fr-twinkle 0.5s ease-in-out infinite alternate;
+}
+.fr-tilt__sign {
+  opacity: 0.85;
+}
+
+/* ───────────── Midway booths ───────────── */
+.fr-booth__wall {
+  fill: #2a1640;
+}
+.fr-booth__front {
+  fill: #3a1d4e;
+}
+.fr-booth__label {
+  font-family: var(--bowlby);
+  font-size: 22px;
+  fill: var(--cream);
+  letter-spacing: 0.04em;
+}
+.fr-strong__bell {
+  fill: var(--bulb);
+  filter: drop-shadow(0 0 4px rgba(255, 226, 122, 0.8));
+}
+.fr-strong__puck {
+  fill: var(--red);
+  stroke: var(--cream);
+  stroke-width: 2;
+}
+.fr-ducks__water {
+  fill: #1c6f8f;
+}
+.fr-dunk__glass {
+  fill: rgba(140, 220, 255, 0.12);
+  stroke: var(--cream);
+  stroke-width: 3;
+}
+.fr-dunk__water {
+  fill: #1c7fa6;
+  opacity: 0.85;
+}
+.fr-dunk__plank {
+  fill: #c98a4a;
+}
+
+/* ───────────── Crowd ───────────── */
+.fr-zone > .fr-crowd {
+  position: absolute;
+  inset: auto 0 clamp(6px, 0.8vw, 14px) 0;
+  z-index: 3;
+  width: 100%;
+  height: clamp(64px, 6.4vw, 104px);
+  overflow: visible;
+  pointer-events: none;
+}
+.fr-crowd__b {
+  opacity: 0;
+}
+.fr-crowd.is-step .fr-crowd__a {
+  opacity: 0;
+}
+.fr-crowd.is-step .fr-crowd__b {
+  opacity: 1;
+}
+
+/* ───────────── Ride takeover ───────────── */
+.fr-to {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--deep) 0%, var(--night) 55%, #2a1748 100%);
+  font-family: var(--f-outfit), sans-serif;
+}
+.fr-to__sky i {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--cream);
+  opacity: 0.7;
+  animation: fr-twinkle 1.8s ease-in-out infinite alternate;
+}
+.fr-to__stage {
+  position: absolute;
+  left: 2vw;
+  bottom: 6vh;
+  width: 56vw;
+  height: 80vh;
+}
+.fr-to__art {
+  position: absolute;
+  inset: 0;
+}
+.fr-to__art .fr-art {
+  width: 100%;
+  height: 100%;
+}
+.fr-to[data-game] .fr-to__art {
+  opacity: 0.95;
+}
+.fr-to__ground {
+  position: absolute;
+  inset: auto 0 0 0;
+  width: 100%;
+  height: 8vh;
+  fill: #120f2c;
+}
+.fr-to__crowd {
+  position: absolute;
+  inset: auto 0 1vh 0;
+  width: 100%;
+  height: clamp(60px, 9vh, 110px);
+  pointer-events: none;
+}
+.fr-to__body {
+  position: absolute;
+  top: 50%;
+  right: clamp(16px, 5vw, 90px);
+  z-index: 2;
+  width: min(460px, 38vw);
+  max-height: 84svh;
+  overflow: auto;
+  translate: 0 -50%;
+  border-radius: 14px;
+  scrollbar-width: thin;
+}
+.fr-to__card {
+  display: grid;
+  gap: 12px;
+  padding: clamp(20px, 2.4vw, 32px);
+  border-radius: 14px;
+  background: var(--cream);
+  color: var(--ink);
+  box-shadow:
+    0 0 0 6px #24113a,
+    0 0 0 9px var(--bulb),
+    0 30px 80px rgba(0, 0, 0, 0.5);
+}
+.fr-to__kicker {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--red);
+}
+.fr-to__title {
+  margin: 0;
+  font-family: var(--bowlby);
+  font-size: clamp(28px, 2.6vw, 42px);
+  font-weight: 400;
+  line-height: 1;
+}
+.fr-to__activity {
+  margin: -4px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.fr-to__who {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.fr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px 4px 6px;
+  border-radius: 999px;
+  background: #24113a;
+  color: var(--cream);
+  font-size: 14px;
+  font-weight: 600;
+}
+.fr-chip svg {
+  width: 12px;
+  height: 22px;
+  overflow: visible;
+}
+.fr-chip .fr-fig polyline {
+  stroke-width: 14;
+}
+.fr-to__story {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.fr-to__memory {
+  position: relative;
+  margin: 0;
+  padding: 10px 0 10px 40px;
+  font-family: var(--hand);
+  font-size: 22px;
+  line-height: 1.25;
+}
+.fr-to__memory::before {
+  content: "\201C";
+  position: absolute;
+  left: 0;
+  top: -6px;
+  font-family: var(--bowlby);
+  font-size: 54px;
+  color: var(--red);
+  line-height: 1;
+}
+.fr-to__memory p {
+  margin: 0;
+}
+.fr-to__photos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.fr-to__photo {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #24113a;
+}
+.fr-to__photo--hero {
+  grid-column: 1 / -1;
+  aspect-ratio: 16 / 10;
+}
+.fr-to__btn {
+  position: absolute;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--bulb);
+  border-radius: 50%;
+  background: #24113a;
+  color: var(--bulb);
+  font-size: 30px;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.3s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+.fr-to__btn:hover,
+.fr-to__btn:focus-visible {
+  transform: scale(1.1);
+  outline: none;
+  box-shadow: 0 0 20px rgba(255, 226, 122, 0.5);
+}
+.fr-to__prev {
+  left: var(--pad);
+  top: 50%;
+  translate: 0 -50%;
+}
+.fr-to__next {
+  right: calc(var(--pad) * 0.4);
+  top: 50%;
+  translate: 0 -50%;
+}
+.fr-to__close {
+  top: var(--pad);
+  right: var(--pad);
+  font-size: 32px;
+}
+
+@media (max-width: 760px) {
+  .fr-to__stage {
+    left: 0;
+    top: 64px;
+    bottom: auto;
+    width: 100%;
+    height: 36svh;
+  }
+  .fr-to__body {
+    top: auto;
+    bottom: 12px;
+    left: 12px;
+    right: 12px;
+    width: auto;
+    max-height: calc(64svh - 90px);
+    translate: none;
+  }
+  .fr-to__crowd {
+    display: none;
+  }
+  .fr-to__prev,
+  .fr-to__next {
+    top: calc(64px + 18svh);
+    width: 42px;
+    height: 42px;
+  }
+  .fr-to__next {
+    right: 8px;
+  }
+  .fr-to__prev {
+    left: 8px;
+  }
+  .fr-to__btn {
+    width: 42px;
+    height: 42px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fr-to__sky i {
+    animation: none;
+  }
+}
+/* While a ride is open, the ticket moves left, clear of the card. */
+body:has(.fr-to) .fr-ticket {
+  right: auto;
+  left: var(--pad);
+}
+@media (max-width: 760px) {
+  body:has(.fr-to) .fr-ticket {
+    top: 14px;
+    bottom: auto;
+    scale: 0.8;
+    transform-origin: top left;
+  }
+}
+/* The art and its game share one box at the art's 400 × 320 ratio, so game
+   controls can be placed in percentages of the drawing. */
+.fr-to__stage {
+  container-type: size;
+}
+.fr-to__frame {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: min(100cqw, 125cqh);
+  height: min(100cqh, 80cqw);
+}
+
+/* ───────────── Games ───────────── */
+.fr-game {
+  position: absolute;
+  inset: 0;
+}
+.fr-game__svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.fr-game__hit {
+  position: absolute;
+  border: 2px dashed transparent;
+  border-radius: 14px;
+  background: none;
+  cursor: crosshair;
+}
+.fr-game__hit:hover,
+.fr-game__hit:focus-visible {
+  border-color: rgba(255, 226, 122, 0.6);
+  outline: none;
+}
+.fr-game__btn {
+  position: absolute;
+  padding: 12px 22px;
+  border: 3px solid var(--bulb);
+  border-radius: 999px;
+  background: var(--red);
+  color: var(--cream);
+  font-family: var(--bowlby);
+  font-size: clamp(16px, 1.4vw, 22px);
+  cursor: pointer;
+  box-shadow: 0 6px 0 #8a1a22;
+  transition:
+    translate 0.1s ease,
+    box-shadow 0.1s ease;
+}
+.fr-game__btn:active,
+.fr-game__btn[aria-disabled="true"] {
+  translate: 0 4px;
+  box-shadow: 0 2px 0 #8a1a22;
+}
+.fr-game__btn:focus-visible {
+  outline: 3px solid var(--cream);
+  outline-offset: 3px;
+}
+.fr-game__tally {
+  position: absolute;
+  left: 50%;
+  top: -2.6em;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  margin: 0;
+  translate: -50% 0;
+  white-space: nowrap;
+  font-family: var(--bowlby);
+  font-size: clamp(14px, 1.2vw, 18px);
+  color: var(--cream);
+}
+.fr-game__last,
+.fr-sg__pop {
+  color: var(--bulb);
+}
+.fr-sg__pop[data-show] {
+  display: inline-block;
+  text-shadow: 0 0 14px rgba(255, 226, 122, 0.7);
+}
+
+/* Strongman */
+.fr-sg__meter {
+  position: absolute;
+  left: 84%;
+  top: 22%;
+  width: 18px;
+  height: 52%;
+  border: 3px solid var(--cream);
+  border-radius: 10px;
+  background: linear-gradient(0deg, var(--teal) 0%, var(--bulb) 55%, var(--red) 88%);
+  overflow: hidden;
+}
+.fr-sg__zone {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10%;
+  background: repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.5) 0 3px, transparent 3px 6px);
+}
+.fr-sg__needle {
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  height: 4px;
+  translate: 0 50%;
+  background: var(--ink);
+  box-shadow: 0 0 0 2px var(--cream);
+}
+.fr-sg__go {
+  left: 76%;
+  bottom: 2%;
+  translate: -50% 0;
+}
+.fr-sg__go:active,
+.fr-sg__go[aria-disabled="true"] {
+  translate: -50% 4px;
+}
+
+/* Ring toss */
+.fr-rt__field {
+  left: 15%;
+  top: 40%;
+  width: 70%;
+  height: 40%;
+}
+
+/* Dunk tank */
+.fr-dt__aim {
+  left: 68%;
+  top: 30%;
+  width: 26%;
+  height: 34%;
+  border-radius: 50%;
+}
+
+/* Duck pond */
+.fr-dp__ducks {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.fr-dp__ducks li {
+  position: absolute;
+  width: 11%;
+  aspect-ratio: 52 / 40;
+  translate: -50% 0;
+  animation: fr-bob 1.2s ease-in-out infinite alternate;
+}
+@keyframes fr-bob {
+  from {
+    transform: translateY(-3px) rotate(-3deg);
+  }
+  to {
+    transform: translateY(3px) rotate(3deg);
+  }
+}
+.fr-dp__duck {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.fr-dp__duck[aria-pressed="true"] {
+  transform: rotateY(180deg);
+}
+.fr-dp__duck:focus-visible {
+  outline: 3px solid var(--bulb);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+.fr-dp__face {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+}
+.fr-dp__front svg {
+  width: 100%;
+  height: 100%;
+}
+.fr-dp__back {
+  display: grid;
+  place-items: center;
+  border-radius: 40% 40% 30% 30%;
+  background: var(--bulb);
+  color: var(--ink);
+  font-family: var(--bowlby);
+  font-size: clamp(14px, 1.6vw, 24px);
+  transform: rotateY(180deg);
+}
+.fr-dp__prize {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  top: 34%;
+  display: grid;
+  place-items: center;
+}
+.fr-dp__card,
+.fr-dp__hint {
+  margin: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: var(--cream);
+  color: var(--ink);
+  font-size: clamp(13px, 1.1vw, 16px);
+  line-height: 1.4;
+  text-align: center;
+  box-shadow: 0 0 0 3px var(--bulb);
+  animation: fr-pop 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.fr-dp__hint {
+  background: rgba(36, 17, 58, 0.85);
+  color: var(--cream);
+  box-shadow: none;
+}
+@keyframes fr-pop {
+  from {
+    scale: 0.6;
+    opacity: 0;
+  }
+}
+.fr-dp[data-still] li,
+.fr-dp[data-still] .fr-dp__duck,
+.fr-dp[data-still] .fr-dp__card {
+  animation: none;
+  transition: none;
+}
+
+/* ═════════════════════════ Photo booth ═════════════════════════ */
+.fr-booth__stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  padding: clamp(28px, 5svh, 56px) var(--pad) clamp(56px, 10svh, 120px);
+  background:
+    radial-gradient(120% 70% at 50% 0%, #4a1030 0%, #2a0c22 45%, transparent 75%),
+    repeating-linear-gradient(90deg, rgb(0 0 0 / 0.18) 0 2px, transparent 2px 46px),
+    var(--deep);
+}
+.fr-booth__heading {
+  margin: 0;
+  text-align: center;
+  font-family: var(--bowlby);
+  font-weight: 400;
+  font-size: clamp(30px, 4.4svh, 52px);
+  line-height: 1;
+  color: var(--bulb);
+  text-shadow: 0.06em 0.06em 0 var(--red);
+}
+
+/* The show, laid over the first screen of the wall. */
+.fr-booth__over {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 100svh;
+  overflow: hidden;
+  pointer-events: auto;
+}
+.fr-booth__stage[data-open] .fr-booth__over {
+  pointer-events: none;
+}
+.fr-booth__backdrop {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(60% 45% at 50% 100%, rgb(255 122 26 / 0.22), transparent 70%),
+    linear-gradient(180deg, var(--deep) 0%, var(--night) 100%);
+}
+.fr-booth__front {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: min(440px, 70vw, 52svh);
+  translate: -50% 0;
+  transform-origin: 50% 58%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  will-change: transform;
+}
+.fr-booth__sign {
+  align-self: center;
+  display: flex;
+  padding: 0.35em 0.7em 0.3em;
+  border-radius: 12px;
+  background: var(--plum);
+  box-shadow: 0 0 0 4px var(--bulb), 0 0 40px rgb(255 226 122 / 0.35);
+  font-family: var(--bowlby);
+  font-size: clamp(22px, 4.6svh, 40px);
+  line-height: 1;
+  color: var(--cream);
+  white-space: nowrap;
+}
+.fr-booth__sign span {
+  text-shadow: 0 0 12px var(--bulb);
+  animation: fr-sign-chase 1.6s steps(1) infinite;
+}
+.fr-booth__sign span:nth-child(3n + 2) { animation-delay: -0.53s; }
+.fr-booth__sign span:nth-child(3n) { animation-delay: -1.06s; }
+.fr-booth__canopy {
+  height: 9svh;
+  margin: 10px -6% 0;
+  border-radius: 10px 10px 0 0;
+  background: repeating-linear-gradient(90deg, var(--red) 0 12.5%, var(--cream) 12.5% 25%);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 93.75% 100%, 87.5% 78%, 81.25% 100%, 75% 78%, 68.75% 100%, 62.5% 78%, 56.25% 100%, 50% 78%, 43.75% 100%, 37.5% 78%, 31.25% 100%, 25% 78%, 18.75% 100%, 12.5% 78%, 6.25% 100%, 0 78%);
+}
+.fr-booth__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4%;
+  height: 54svh;
+  padding: 7% 8% 0;
+  background: linear-gradient(90deg, #b8232c, var(--red) 12%, var(--red) 88%, #b8232c);
+  border-left: 8px solid var(--cream);
+  border-right: 8px solid var(--cream);
+}
+.fr-booth__window {
+  position: relative;
+  flex: 1;
+  border: 6px solid var(--bulb);
+  border-radius: 6px;
+  background: radial-gradient(80% 60% at 50% 30%, #3a2a5a, #120d2a);
+  overflow: hidden;
+}
+.fr-booth__drape {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 26%;
+  background: repeating-linear-gradient(90deg, #7d0f1d 0 10px, #a5182a 10px 20px);
+}
+.fr-booth__drape--l { left: 0; border-bottom-right-radius: 70% 30%; }
+.fr-booth__drape--r { right: 0; border-bottom-left-radius: 70% 30%; }
+.fr-booth__stool {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 22%;
+  height: 22%;
+  translate: -50% 0;
+  border-top: 10px solid var(--teal);
+  background: linear-gradient(90deg, transparent 18%, var(--cream) 18% 26%, transparent 26% 74%, var(--cream) 74% 82%, transparent 82%);
+}
+.fr-booth__slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3% 0 6%;
+  font-family: var(--bowlby);
+  color: var(--cream);
+  font-size: clamp(16px, 2.6svh, 24px);
+  line-height: 1.1;
+}
+.fr-booth__slot span {
+  font-family: var(--f-outfit), sans-serif;
+  font-size: 0.6em;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--bulb);
+}
+
+/* Full-screen velvet halves. */
+.fr-booth__half {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  background:
+    linear-gradient(180deg, rgb(0 0 0 / 0.35), transparent 18%, transparent 80%, rgb(0 0 0 / 0.4)),
+    repeating-linear-gradient(90deg, #6e0c19 0 22px, #a3172a 22px 40px, #86111f 40px 58px);
+}
+.fr-booth__half--l { left: 0; box-shadow: inset -18px 0 24px rgb(0 0 0 / 0.35); }
+.fr-booth__half--r { right: 0; box-shadow: inset 18px 0 24px rgb(0 0 0 / 0.35); }
+
+.fr-booth__shot {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+}
+.fr-booth__shot > * {
+  grid-area: 1 / 1;
+}
+.fr-booth__num {
+  font-family: var(--bowlby);
+  font-size: clamp(140px, 34svh, 320px);
+  line-height: 1;
+  color: var(--cream);
+  text-shadow: 0.05em 0.05em 0 var(--orange), 0 0 60px rgb(255 226 122 / 0.5);
+  opacity: 0;
+}
+.fr-booth__smile {
+  font-family: var(--hand);
+  font-weight: 700;
+  font-size: clamp(56px, 11svh, 120px);
+  color: var(--bulb);
+  rotate: -6deg;
+  opacity: 0;
+}
+.fr-booth__poses {
+  align-self: end;
+  display: flex;
+  gap: 14px;
+  margin-bottom: 14svh;
+}
+.fr-booth__poses i {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 3px solid var(--bulb);
+  background: var(--bulb);
+  box-shadow: 0 0 14px var(--bulb);
+  opacity: 0.18;
+}
+.fr-booth__flash {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ═════════════════════════ The photo wall ═════════════════════════ */
+.fr-wall {
+  width: min(100%, 1160px, 104svh);
+  margin: 0 auto;
+}
+.fr-wall__hint {
+  margin: 0.2em 0 1.4svh;
+  text-align: center;
+  font-family: var(--hand);
+  font-size: clamp(18px, 2.4svh, 24px);
+  color: rgb(255 244 224 / 0.75);
+}
+.fr-wall__row {
+  position: relative;
+  margin-bottom: 1.6svh;
+}
+.fr-wall__string {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 64px;
+  overflow: visible;
+}
+.fr-wall__string path {
+  fill: none;
+  stroke: #c9b79a;
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+.fr-wall__bulb {
+  position: absolute;
+  width: 7px;
+  height: 9px;
+  margin: -1px 0 0 -3.5px;
+  border-radius: 50% 50% 45% 45%;
+  background: var(--bulb);
+  box-shadow: 0 0 10px 2px rgb(255 200 90 / 0.65);
+  animation: fr-wall-twinkle 3.4s ease-in-out infinite;
+}
+@keyframes fr-wall-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+.fr-wall__photos {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 2.2%;
+  margin: 0;
+  padding: 0 1.5%;
+  list-style: none;
+}
+.fr-wall__photos li {
+  position: relative;
+  padding-top: calc(var(--dy) - 6px);
+  transform-origin: 50% var(--dy);
+  animation: fr-wall-sway 5.2s ease-in-out infinite alternate;
+  animation-delay: var(--d);
+}
+@keyframes fr-wall-sway {
+  from { rotate: -2deg; }
+  to { rotate: 2deg; }
+}
+.fr-wall__pin {
+  position: absolute;
+  z-index: 2;
+  left: 50%;
+  top: calc(var(--dy) - 10px);
+  width: 9px;
+  height: 22px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #a8743f 0 46%, #6b4423 46% 54%, #c08850 54%);
+  box-shadow: 0 2px 3px rgb(0 0 0 / 0.4);
+}
+.fr-photo {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+  perspective: 900px;
+}
+.fr-photo__inner {
+  position: relative;
+  display: block;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.fr-photo[aria-pressed="true"] .fr-photo__inner {
+  transform: rotateY(180deg);
+}
+.fr-photo__face {
+  display: block;
+  padding: 7% 7% 20%;
+  background: var(--cream);
+  border-radius: 3px;
+  box-shadow: 0 8px 18px rgb(0 0 0 / 0.45);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+.fr-photo__img {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #2a2340;
+}
+.fr-photo__img .media {
+  object-fit: cover;
+}
+.fr-photo__back {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.4em;
+  padding: 12%;
+  transform: rotateY(180deg);
+  color: var(--ink);
+  font-family: var(--hand);
+  text-align: center;
+  background:
+    repeating-linear-gradient(180deg, transparent 0 1.35em, rgb(122 31 79 / 0.14) 1.35em calc(1.35em + 1px)),
+    var(--cream);
+}
+.fr-photo__caption {
+  font-size: clamp(15px, 1.25vw, 22px);
+  line-height: 1.2;
+}
+.fr-photo__date {
+  font-size: clamp(13px, 1vw, 17px);
+  color: var(--red);
+}
+.fr-photo:focus-visible {
+  outline: 3px solid var(--bulb);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+.fr-photo:hover .fr-photo__face {
+  box-shadow: 0 12px 26px rgb(0 0 0 / 0.55), 0 0 0 2px var(--bulb);
+}
+
+@media (max-width: 760px) {
+  .fr-wall {
+    width: 100%;
+  }
+  .fr-booth__stage {
+    padding-top: 76px;
+  }
+  .fr-wall__photos {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5%;
+  }
+  .fr-wall__row {
+    margin-bottom: 2.4svh;
+  }
+  .fr-photo__caption {
+    font-size: 15px;
+  }
+  .fr-booth__front {
+    width: min(78vw, 52svh);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fr-wall__photos li,
+  .fr-wall__bulb,
+  .fr-booth__sign span {
+    animation: none;
+  }
+  .fr-photo__inner {
+    transition: none;
+  }
+}
+@keyframes fr-sign-chase {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.55; }
+}

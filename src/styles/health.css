@@ -1,0 +1,897 @@
+/* ═════════════════════════ Health page: the temple in a zen garden ═════════════════════════ */
+.hp {
+  --sage: #eef2ea;
+  --cream: #f7f5ef;
+  --forest: #1e3b2a;
+  --light: #2fbf71;
+  --wood: #c9a77c;
+  --wood-edge: #8e6b45;
+  /* The breathing window, the temple inside it and one brick. */
+  --s: max(220px, min(47vw, calc((100svh - 190px) * 0.6), 516px));
+  --tw: calc(var(--s) * 0.86);
+  --g: calc(var(--s) * 0.014);
+  --bw: calc((var(--tw) - 2 * var(--g)) / 3);
+  --brick-ratio: 2.4;
+  --head: calc(var(--pad) + 64px);
+  --plinth-h: clamp(18px, 4svh, 40px);
+  /* Where the gravel begins: everything in the garden stands on this line. */
+  --ground: calc(var(--head) + var(--s) + var(--plinth-h));
+  --stone: #cfcbbf;
+  --stone-dark: #a9a496;
+  --bark: #6b5544;
+  position: relative;
+  height: 100svh;
+  min-height: 520px;
+  background:
+    radial-gradient(70% 55% at 50% 40%, rgba(255, 255, 255, 0.7), transparent 70%),
+    linear-gradient(180deg, var(--sage), var(--cream));
+  color: var(--forest);
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* ── Scenery behind everything ── */
+.hp__scene {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Rice paper: a fine speckle and pale fibres. */
+.hp__paper {
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  background-image:
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='s'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='1' seed='4' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.24  0 0 0 0 0.27  0 0 0 0 0.18  16 0 0 0 -10.9'/></filter><rect width='100%' height='100%' filter='url(%23s)'/></svg>"),
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='600'><filter id='f'><feTurbulence type='fractalNoise' baseFrequency='0.004 0.03' numOctaves='4' seed='9' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 0.96  10 0 0 0 -7.1'/></filter><rect width='100%' height='100%' filter='url(%23f)'/></svg>");
+}
+
+.hp__mists {
+  position: absolute;
+  inset: 0;
+}
+.hp__mist {
+  position: absolute;
+  left: -20vw;
+  width: 140vw;
+  height: 24vh;
+  border-radius: 50%;
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 255, 255, 0.85), rgba(222, 232, 214, 0.4) 55%, transparent 75%);
+  filter: blur(28px);
+  opacity: 0.8;
+  animation: hp-mist 52s ease-in-out infinite alternate;
+}
+.hp__mist--0 { top: 14%; animation-duration: 44s; }
+.hp__mist--1 { top: 42%; height: 30vh; opacity: 0.65; animation-duration: 63s; animation-direction: alternate-reverse; }
+.hp__mist--2 { top: 64%; animation-duration: 56s; }
+
+@keyframes hp-mist {
+  from { translate: -12vw 0; }
+  to { translate: 12vw 0; }
+}
+
+.hp__leaf {
+  position: absolute;
+  z-index: 1;
+  width: 40px;
+  aspect-ratio: 1;
+  border-radius: 70% 0 70% 0;
+  background: linear-gradient(135deg, rgba(47, 191, 113, 0.32), rgba(30, 59, 42, 0.08));
+  filter: blur(0.6px);
+  pointer-events: none;
+}
+/* One drifts in front of the glass, soft and out of focus. */
+.hp__leaf[data-front] {
+  z-index: 4;
+  filter: blur(2px);
+}
+
+/* ── The garden, in layers of cut paper ── */
+.hp__sky {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(70% 55% at 50% 40%, rgba(255, 255, 255, 0.7), transparent 70%),
+    linear-gradient(180deg, var(--sage), var(--cream));
+  transition: background 1.2s ease;
+}
+.hp__layer {
+  position: absolute;
+  translate: calc(var(--px, 0) * var(--depth, 0) * 12px) calc(var(--py, 0) * var(--depth, 0) * 6px);
+  transition: translate 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hp__hills {
+  left: -2%;
+  width: 104%;
+  bottom: calc(100% - var(--ground));
+  filter: drop-shadow(0 -1px 0 rgba(255, 255, 255, 0.5));
+}
+.hp__hills--far { height: 30svh; fill: #dbe5d4; }
+.hp__hills--mid { height: 20svh; fill: #c4d5bd; }
+.hp__hills--near { height: 10svh; fill: #aec4a7; }
+.hp__pagoda {
+  left: calc(50% + var(--s) * 1.12);
+  bottom: calc(100% - var(--ground) + 6svh);
+  width: calc(var(--s) * 0.24);
+  fill: #c4d2bd;
+}
+.hp__tree {
+  left: -3%;
+  top: -3%;
+  width: min(44vw, 620px);
+  overflow: visible;
+  pointer-events: none;
+}
+.hp__bark {
+  fill: none;
+  stroke: var(--bark);
+  stroke-linecap: round;
+}
+.hp__bloom--deep { fill: #e58aa4; }
+.hp__bloom--mid { fill: #efa9bc; }
+.hp__bloom--pale { fill: #f6c9d4; }
+.hp__tree-hit {
+  fill: transparent;
+  pointer-events: all;
+  cursor: pointer;
+}
+.hp__bonsai {
+  right: calc(50% + var(--s) * 0.66);
+  bottom: calc(100% - var(--ground) - 2px);
+  width: calc(var(--s) * 0.5);
+  --depth: 0.45;
+}
+.hp__bonsai svg {
+  display: block;
+  width: 100%;
+}
+.hp__pad { fill: #6a9468; }
+.hp__pad--dark { fill: #3f6847; }
+.hp__stone { fill: var(--stone); }
+.hp__stone-dark { fill: var(--stone-dark); }
+
+.hp__lantern {
+  --depth: 0.45;
+  bottom: calc(100% - var(--ground) - 2px);
+  aspect-ratio: 100 / 170;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.hp__lantern--large {
+  left: calc(50% + var(--s) * 0.7);
+  width: calc(var(--s) * 0.22);
+}
+.hp__lantern--small {
+  --depth: 0.25;
+  right: calc(50% + var(--s) * 1.02);
+  bottom: calc(100% - var(--ground) + 3svh);
+  width: calc(var(--s) * 0.13);
+}
+.hp__lantern svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hp__lantern-flame {
+  fill: #5d594e;
+  transition: fill 0.5s ease;
+}
+.hp__lantern[data-lit] .hp__lantern-flame {
+  fill: #ffc873;
+}
+.hp__lantern-glow {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  width: 260%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 115, 0.55), rgba(255, 200, 115, 0.15) 40%, transparent 68%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+.hp__lantern[data-lit] .hp__lantern-glow {
+  opacity: 1;
+}
+
+/* ── Raked gravel ── */
+.hp__gravel {
+  --gravel: #ebe6d8;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--gravel);
+}
+.hp__gravel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 10px 12px -10px rgba(30, 59, 42, 0.22);
+  pointer-events: none;
+}
+.hp__gravel-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.hp__rock {
+  position: absolute;
+  translate: -50% -62%;
+  pointer-events: none;
+  filter: drop-shadow(0 4px 3px rgba(30, 59, 42, 0.18));
+}
+.hp__rock svg {
+  display: block;
+  width: 100%;
+}
+.hp__stone-light {
+  fill: rgba(255, 255, 255, 0.45);
+}
+.hp__gravel-bonsai,
+.hp__gravel .hp__lantern {
+  display: none;
+}
+
+/* ── Dusk ── */
+.hp[data-time="dusk"] {
+  --stone: #b9b2b2;
+  --stone-dark: #8f8790;
+  --bark: #4f3f37;
+}
+.hp[data-time="dusk"] .hp__gravel {
+  --gravel: #d9d0cc;
+}
+.hp[data-time="dusk"] .hp__sky {
+  background:
+    radial-gradient(60% 40% at 50% 70%, rgba(255, 214, 170, 0.55), transparent 70%),
+    linear-gradient(180deg, #9aa3c7 0%, #c3b3c8 48%, #f3c9a0 82%);
+}
+.hp[data-time="dusk"] .hp__hills--far { fill: #b9abc4; }
+.hp[data-time="dusk"] .hp__hills--mid { fill: #a596b1; }
+.hp[data-time="dusk"] .hp__hills--near { fill: #8c83a0; }
+.hp[data-time="dusk"] .hp__pagoda { fill: #a497b2; }
+.hp[data-time="dusk"] .hp__pad { fill: #557a5c; }
+.hp[data-time="dusk"] .hp__pad--dark { fill: #34543d; }
+.hp[data-time="dusk"] .hp__mist {
+  background: radial-gradient(50% 50% at 50% 50%, rgba(255, 228, 205, 0.6), rgba(214, 196, 214, 0.3) 55%, transparent 75%);
+  opacity: 0.55;
+}
+.hp[data-time="dusk"] .hp__brick {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 236, 205, 0.95),
+    inset 0 0 0 1px rgba(255, 200, 115, 0.3),
+    0 14px 32px -16px rgba(40, 30, 50, 0.45);
+}
+
+/* ── One screen, top to bottom: header room, the window, plinth, gravel, pool ── */
+.hp__layout {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: grid;
+  grid-template-rows: var(--head) var(--s) var(--plinth-h) minmax(70px, 1fr) minmax(90px, 1.15fr);
+  justify-items: center;
+  /* Only the window, plinth, gravel and pool take the pointer; the garden behind stays reachable. */
+  pointer-events: none;
+}
+.hp__layout > * {
+  pointer-events: auto;
+}
+.hp__stage {
+  grid-row: 2;
+  position: relative;
+  width: var(--s);
+  height: var(--s);
+}
+.hp__plinth-slot,
+.hp__gravel-slot,
+.hp__pool-slot {
+  position: relative;
+  width: 100%;
+}
+.hp__plinth-slot {
+  grid-row: 3;
+  width: calc(var(--s) * 1.2);
+}
+.hp__plinth {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.hp__gravel-slot {
+  grid-row: 4;
+}
+.hp__pool-slot {
+  grid-row: 5;
+}
+
+/* ── The temple in its window ── */
+.hp__temple-root {
+  position: absolute;
+  inset: 0;
+}
+
+.hp__glow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 92%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(47, 191, 113, 0.55) 0%, rgba(47, 191, 113, 0.2) 38%, rgba(47, 191, 113, 0) 66%);
+  filter: blur(12px);
+  opacity: 0.6;
+  pointer-events: none;
+}
+
+.hp__temple {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: var(--tw);
+  display: flex;
+  flex-direction: column;
+  gap: var(--g);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hp__row ul {
+  display: flex;
+  justify-content: center;
+  gap: var(--g);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hp__brick {
+  width: var(--bw);
+  aspect-ratio: var(--brick-ratio);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-radius: calc(var(--bw) * 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background:
+    linear-gradient(165deg, rgba(255, 255, 255, 0.55), rgba(255, 255, 255, 0.14) 60%),
+    rgba(214, 228, 206, 0.28);
+  -webkit-backdrop-filter: blur(14px) saturate(1.25);
+  backdrop-filter: blur(14px) saturate(1.25);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    inset 0 -1px 0 rgba(30, 59, 42, 0.06),
+    0 14px 32px -16px rgba(30, 59, 42, 0.35);
+  transition:
+    translate 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.7s ease,
+    box-shadow 0.7s ease;
+}
+.hp__brick span {
+  font-family: var(--f-health);
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: "SOFT" 100, "opsz" 72;
+  font-size: calc(var(--bw) * 0.17);
+  letter-spacing: -0.01em;
+  line-height: 1;
+}
+.hp__brick:focus-visible {
+  outline: 2px solid var(--light);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  button.hp__brick:hover {
+    translate: 0 -4px;
+    background-color: rgba(255, 255, 255, 0.5);
+    box-shadow:
+      inset 0 1px 0 #fff,
+      inset 0 -1px 0 rgba(30, 59, 42, 0.04),
+      0 20px 40px -16px rgba(30, 59, 42, 0.4),
+      0 0 36px -8px rgba(47, 191, 113, 0.45);
+  }
+}
+/* The reflection costs nothing to draw: no live blur behind its glass. */
+.hp__temple-root[data-mode="reflection"] .hp__brick {
+  cursor: default;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* ── The wooden window, and the breath that travels it ── */
+.hp__frame {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.hp__wood {
+  fill: none;
+  stroke: var(--wood);
+  stroke-width: 3.2;
+}
+.hp__wood-edge {
+  fill: none;
+  stroke: var(--wood-edge);
+  stroke-width: 0.35;
+  opacity: 0.7;
+}
+.hp__beam {
+  fill: var(--wood);
+  stroke: var(--wood-edge);
+  stroke-width: 0.35;
+}
+.hp__box,
+.hp__tail {
+  fill: none;
+  stroke-linejoin: round;
+}
+/* A faint groove down the middle of the wood. */
+.hp__box {
+  stroke: rgba(80, 56, 30, 0.22);
+  stroke-width: 0.18;
+}
+.hp__tail {
+  stroke: var(--light);
+  stroke-width: 0.5;
+  stroke-linecap: round;
+}
+/* A warm-white light on the wood: a green halo by day, lantern-gold at dusk. */
+.hp__dot-halo {
+  fill: var(--light);
+  opacity: 0.55;
+}
+.hp__dot-core {
+  fill: #fff6e0;
+}
+.hp[data-time="dusk"] .hp__dot-halo,
+.hp[data-time="dusk"] .hp__tail {
+  fill: #ffc873;
+}
+.hp[data-time="dusk"] .hp__tail {
+  fill: none;
+  stroke: #ffc873;
+}
+
+/* ── The reflection pool ── */
+.hp__pool {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.hp__pool-defs {
+  position: absolute;
+}
+.hp__water,
+.hp__lantern-light,
+.hp__koi-school,
+.hp__ripples {
+  position: absolute;
+  inset: 0;
+}
+.hp__water {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 40%),
+    linear-gradient(180deg, #cfe1d9, #b9d1c8);
+}
+/* The temple upside down, its foundation meeting the pool's lip; fades with depth. */
+.hp__reflection {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: var(--s);
+  height: 100%;
+  translate: -50% 0;
+  opacity: 0.45;
+  filter: url(#hp-ripple);
+  -webkit-mask-image: linear-gradient(#000 0%, transparent 85%);
+  mask-image: linear-gradient(#000 0%, transparent 85%);
+  pointer-events: none;
+}
+.hp__reflection-temple {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--s);
+  height: var(--s);
+  /* Upside down and foreshortened, as a reflection seen from above: the bricks land inside the pool. */
+  transform-origin: 50% 0;
+  scale: 1 -0.55;
+  translate: 0 calc(var(--s) * 0.55);
+}
+/* A blue-green cast over the reflection, as if seen through water. */
+.hp__reflection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(120, 170, 160, 0.3);
+  mix-blend-mode: multiply;
+}
+.hp__koi-school {
+  pointer-events: none;
+}
+.hp__koi {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: clamp(44px, 4.4vw, 68px);
+  filter: drop-shadow(0 3px 2px rgba(30, 59, 42, 0.22));
+}
+.hp__koi svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.hp__koi-body { fill: #fbf8f1; }
+.hp__koi-fin { fill: #f3ece0; }
+.hp__koi-patch { fill: #e8743b; }
+.hp__ripples {
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+.hp__pool-rim {
+  position: absolute;
+  left: 0;
+  top: -6px;
+  width: 100%;
+  height: 16px;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 1.5px rgba(30, 59, 42, 0.2));
+}
+.hp__lantern-light {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  /* Under the large lantern beside the window. */
+  background: radial-gradient(ellipse 4% 70% at calc(50% + var(--s) * 0.81) 10%, rgba(255, 200, 115, 0.55), rgba(255, 200, 115, 0) 100%);
+}
+.hp[data-time="dusk"] .hp__water {
+  background:
+    linear-gradient(180deg, rgba(243, 201, 160, 0.18), rgba(243, 201, 160, 0) 40%),
+    linear-gradient(180deg, #8f9bb8, #6c7a99);
+}
+.hp[data-time="dusk"] .hp__lantern-light {
+  opacity: 1;
+}
+.hp[data-time="dusk"] .hp__reflection::after {
+  background: rgba(110, 120, 170, 0.3);
+}
+
+/* ── Cherry petals, over everything but never in the way ── */
+.hp__petals {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+}
+.hp__petal {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: -6px 0 0 -6px;
+  filter: drop-shadow(0 1px 1px rgba(120, 60, 80, 0.18));
+  will-change: transform;
+}
+.hp__petal svg {
+  display: block;
+  width: 100%;
+}
+
+/* Until the entrance timeline takes over, what it builds stays hidden: no flash of the finished garden first. */
+@media (prefers-reduced-motion: no-preference) {
+  .hp:not([data-built]) :is(.hp__layer, .hp__gravel-slot, .hp__pool-slot, .hp__plinth-slot, .hp__brick, .hp__frame, .hp__glow) {
+    opacity: 0;
+  }
+}
+
+/* ── A brick, opened: a frosted pane over the garden ── */
+.hpb {
+  --ink: #1e3b2a;
+  --ink-soft: rgba(30, 59, 42, 0.72);
+  --rule: rgba(30, 59, 42, 0.16);
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  color: var(--ink);
+  background: rgba(238, 242, 234, 0.72);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.85);
+}
+.hpb[data-time="dusk"] {
+  --ink: #f7efe2;
+  --ink-soft: rgba(247, 239, 226, 0.78);
+  --rule: rgba(247, 239, 226, 0.2);
+  background: rgba(40, 36, 48, 0.72);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+.hpb__body {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 88px);
+  padding: calc(var(--pad) + 64px) clamp(24px, 7vw, 140px) clamp(32px, 6vh, 64px);
+}
+.hpb__photo {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 440px, 52vh);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  /* An arched window, like a temple door. */
+  border-radius: 999px 999px 18px 18px;
+  background: #cfdcc9;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.8),
+    0 34px 60px -28px rgba(30, 59, 42, 0.45);
+}
+.hpb__photo .media {
+  object-fit: cover;
+}
+.hpb__info {
+  max-width: 620px;
+}
+.hpb__label {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.hpb__title {
+  margin: 0.15em 0 0.1em;
+  font-family: var(--f-health);
+  font-style: italic;
+  font-weight: 300;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(48px, 6.4vw, 108px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+.hpb__routine {
+  margin: 0 0 clamp(18px, 3vh, 28px);
+  color: var(--ink-soft);
+  font-size: clamp(15px, 1.15vw, 18px);
+}
+.hpb__stat {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  margin: 0 0 clamp(18px, 3vh, 28px);
+  padding: 14px 0;
+  border-block: 1px solid var(--rule);
+}
+.hpb__stat-value {
+  font-family: var(--f-health);
+  font-weight: 400;
+  font-variation-settings: "SOFT" 100, "opsz" 144;
+  font-size: clamp(34px, 3.6vw, 56px);
+  line-height: 1;
+}
+.hpb__stat-label {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+.hpb__h {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+.hpb__practice p {
+  max-width: 52ch;
+  margin: 0 0 clamp(18px, 3vh, 28px);
+  font-size: clamp(15px, 1.15vw, 18px);
+  line-height: 1.6;
+}
+.hpb__lists {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+.hpb__lists ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hpb__lists li {
+  padding: 7px 0;
+  border-top: 1px solid var(--rule);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.hpb__nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 14px 32px;
+  margin-top: clamp(24px, 4vh, 44px);
+}
+.hpb__nav button,
+.hpb__close {
+  color: inherit;
+  background: none;
+}
+.hpb__nav button {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--f-health);
+  font-style: italic;
+  font-size: clamp(16px, 1.3vw, 20px);
+  opacity: 0.8;
+  transition: opacity 0.3s;
+}
+.hpb__nav button:hover,
+.hpb__nav button:focus-visible {
+  opacity: 1;
+}
+.hpb__close {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  font-size: 30px;
+  line-height: 1;
+  background: rgba(255, 255, 255, 0.25);
+}
+.hpb[data-time="dusk"] .hpb__close {
+  background: rgba(255, 255, 255, 0.08);
+}
+/* The site header blends with `difference`, which shows through the glass: step it aside while a brick is open. */
+body:has(> .hpb) .site-header {
+  visibility: hidden;
+}
+@media (max-width: 760px) {
+  /* Stacked, and scrolls: a flex column keeps the photo full height (a grid row would squash it). */
+  .hpb__body {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+    padding: calc(var(--pad) + 76px) 22px 40px;
+  }
+  .hpb__body > * {
+    flex-shrink: 0;
+  }
+  .hpb__photo {
+    align-self: center;
+    width: min(70vw, 300px);
+  }
+  .hpb__lists {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Phones ── */
+@media (max-width: 760px) {
+  .hp {
+    /* Bigger than 60% here: bricks must stay at least 44px tall to tap. */
+    --s: min(80vw, calc(100svh - 300px));
+    --tw: calc(var(--s) * 0.9);
+    --brick-ratio: 1.85;
+  }
+  /* The pool is shorter here: the gravel carries the bonsai and lantern. */
+  .hp__layout {
+    grid-template-rows: var(--head) var(--s) var(--plinth-h) minmax(70px, 1.3fr) minmax(90px, 0.8fr);
+  }
+  .hp__leaf:nth-of-type(n + 6) {
+    display: none;
+  }
+  .hp__pagoda,
+  .hp__lantern--small {
+    display: none;
+  }
+  .hp__tree {
+    width: 70vw;
+  }
+  /* No room beside the window on a phone: the gravel carries the bonsai and lantern instead. */
+  .hp__scene .hp__bonsai,
+  .hp__scene .hp__lantern--large {
+    display: none;
+  }
+  .hp__gravel-bonsai {
+    display: block;
+    position: absolute;
+    pointer-events: none;
+    left: 2vw;
+    top: 4%;
+    width: 30vw;
+  }
+  .hp__lantern-light {
+    background: radial-gradient(ellipse 6% 70% at calc(100% - 13.5vw) 10%, rgba(255, 200, 115, 0.55), rgba(255, 200, 115, 0) 100%);
+  }
+  .hp__gravel .hp__lantern {
+    display: block;
+    position: absolute;
+    left: auto;
+    bottom: auto;
+    right: 6vw;
+    top: 2%;
+    width: 15vw;
+    translate: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hp__mist {
+    animation: none;
+  }
+  .hp__brick {
+    transition: none;
+  }
+}
+
+/* ── Touch screens: every brick is a comfortable tap target ── */
+@media (pointer: coarse) {
+  .hp__brick {
+    min-height: 44px;
+  }
+  .hp__brick span {
+    font-size: max(12px, calc(var(--bw) * 0.17));
+  }
+}
+
+/* ── A phone on its side: size the window from the height, keep it all on one screen ── */
+@media (max-height: 520px) and (orientation: landscape) {
+  .hp {
+    min-height: 0;
+    --head: calc(var(--pad) + 44px);
+    --plinth-h: 14px;
+    --s: max(150px, calc(100svh - var(--head) - var(--plinth-h) - 116px));
+    --tw: calc(var(--s) * 0.96);
+    --brick-ratio: 2.4;
+  }
+  .hp__layout {
+    grid-template-rows: var(--head) var(--s) var(--plinth-h) minmax(56px, 1fr) minmax(56px, 1fr);
+  }
+  /* Wide enough for the bonsai and lantern beside the window again. */
+  .hp__scene .hp__bonsai,
+  .hp__scene .hp__lantern--large {
+    display: block;
+  }
+  .hp__gravel-bonsai,
+  .hp__gravel .hp__lantern {
+    display: none;
+  }
+  .hp__tree {
+    width: min(40vw, 360px);
+  }
+}
+
+/* ── Dusk: the header's difference blend turns muddy over the lilac sky; ink it instead ── */
+body:has(.hp[data-time="dusk"]) .site-header {
+  mix-blend-mode: normal;
+  color: #1f2340;
+}

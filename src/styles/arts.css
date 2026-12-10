@@ -1,0 +1,338 @@
+/* ═════════════════════════ Arts page: the palette ═════════════════════════ */
+.ap {
+  --wood-ink: #4a2c14;
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: calc(var(--pad) + 56px) var(--pad) calc(var(--pad) + 28px);
+  background-color: color-mix(in oklab, var(--wash) 7%, #fff);
+  color: #1d1712;
+  transition: background-color 0.9s ease;
+  isolation: isolate;
+  overflow: clip;
+}
+
+/* ── The mess ── */
+.ap__trail {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.ap__splats {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+.ap__splat {
+  position: absolute;
+  translate: -50% -50%;
+  overflow: visible;
+  mix-blend-mode: multiply;
+  animation: ap-splat 4.2s ease-out forwards;
+}
+@keyframes ap-splat {
+  0% { scale: 0.2; opacity: 0.95; }
+  4% { scale: 1.08; }
+  8% { scale: 1; }
+  50% { opacity: 0.9; }
+  100% { scale: 1; opacity: 0; }
+}
+
+/* A loaded brush: the resting cursor dot grows into a brush tip. */
+html:has(.ap[data-loaded]) .cursor[data-state=""] .cursor__dot {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Quote ── */
+.ap__quote {
+  position: relative;
+  z-index: 1;
+  max-width: 1000px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--f-arts);
+  font-style: italic;
+  font-size: clamp(16px, 1.7vw, 27px);
+  line-height: 1.4;
+  letter-spacing: -0.01em;
+}
+.ap__line {
+  display: block;
+}
+/* Labourer → craftsman → artist: each line a little more present. */
+.ap__line:nth-child(1) { color: rgba(29, 23, 18, 0.42); }
+.ap__line:nth-child(2) { color: rgba(29, 23, 18, 0.66); }
+.ap__line:nth-child(3) { color: #1d1712; }
+.ap__artist {
+  font-weight: 900;
+  color: var(--accent);
+  transition: color 0.6s ease;
+}
+
+.ap__artist-link {
+  color: inherit;
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: border-color 0.2s ease;
+}
+.ap__artist-link:hover,
+.ap__artist-link:focus-visible {
+  border-bottom-color: currentColor;
+}
+
+/* ── Palette ── */
+.pal {
+  position: relative;
+  z-index: 1;
+  width: min(1180px, 94vw, calc((100svh - 250px) * 1.582));
+  min-width: min(620px, 94vw);
+  aspect-ratio: 1060 / 670;
+  margin-top: clamp(20px, 5vh, 56px);
+}
+.pal__board {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.pal__board--tall {
+  display: none;
+}
+
+/* One paint: the blob is the button, the name hangs under it. */
+.pb {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  z-index: 2;
+  width: 12.8%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+}
+.pb__paint {
+  position: absolute;
+  inset: 0;
+  display: block;
+  transition: scale 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.pb:hover .pb__paint,
+.pb:focus-visible .pb__paint {
+  scale: 1.08;
+}
+.pb:focus-visible {
+  outline: none;
+}
+.pb:focus-visible .pb__paint {
+  outline: 2px solid var(--wood-ink);
+  outline-offset: 8px;
+  border-radius: 50%;
+}
+.pb__blob {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 4px 3px rgba(70, 36, 10, 0.3));
+}
+.pb__body {
+  fill: var(--paint);
+}
+.pb__shine {
+  fill: rgba(255, 255, 255, 0.4);
+}
+.pb__shine--dot {
+  fill: rgba(255, 255, 255, 0.55);
+}
+.pb__photo {
+  position: absolute;
+  inset: 22%;
+  overflow: hidden;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px color-mix(in oklab, var(--paint) 65%, #000);
+}
+.pb__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.38);
+}
+.pb__photo .media {
+  transition: scale 0.7s var(--ease-out);
+}
+.pb:hover .pb__photo .media {
+  scale: 1.12;
+}
+.pb__name {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  translate: -50% 0;
+  margin-top: 0.15em;
+  white-space: nowrap;
+  font-family: var(--f-arts);
+  font-style: italic;
+  font-weight: 600;
+  font-size: clamp(12px, 1.2vw, 19px);
+  letter-spacing: -0.01em;
+  color: var(--wood-ink);
+}
+
+/* ── Detail: the paint flood ── */
+.pd {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background-color: var(--paint);
+  color: var(--paint-ink);
+  transition:
+    background-color 0.6s ease,
+    color 0.6s ease;
+}
+.pd__body {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 96px);
+  padding: calc(var(--pad) + 64px) clamp(24px, 7vw, 140px);
+}
+.pd__photo {
+  position: relative;
+  justify-self: end;
+  width: min(100%, 520px, 58vh);
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 3px;
+  background: color-mix(in oklab, var(--paint) 70%, #000);
+  box-shadow: 0 34px 60px -24px rgba(0, 0, 0, 0.5);
+}
+.pd__info {
+  max-width: 560px;
+}
+.pd__pigment {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+.pd__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.pd__title {
+  margin: 0.25em 0 0.3em;
+  font-family: var(--f-arts);
+  font-style: italic;
+  font-weight: 900;
+  font-size: clamp(48px, 7.2vw, 128px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+.pd__desc {
+  max-width: 36ch;
+  margin: 0;
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.55;
+  opacity: 0.92;
+}
+.pd__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 32px;
+  margin-top: clamp(28px, 5vh, 52px);
+}
+.pd__nav button {
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid color-mix(in oklab, currentColor 45%, transparent);
+  background: none;
+  color: inherit;
+  font-family: var(--f-arts);
+  font-style: italic;
+  font-size: clamp(16px, 1.3vw, 20px);
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+.pd__nav button:hover,
+.pd__nav button:focus-visible {
+  opacity: 1;
+}
+.pd__close {
+  position: absolute;
+  top: var(--pad);
+  right: var(--pad);
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 1px solid color-mix(in oklab, currentColor 45%, transparent);
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* ── Phones: the palette stands up, paints down both edges ── */
+@media (max-width: 760px) {
+  .ap {
+    justify-content: flex-start;
+  }
+  .ap__quote {
+    font-size: 15px;
+  }
+  .pal {
+    width: min(92vw, 440px);
+    min-width: 0;
+    aspect-ratio: 670 / 1060;
+  }
+  .pal__board--wide {
+    display: none;
+  }
+  .pal__board--tall {
+    display: block;
+  }
+  .pb {
+    left: var(--tx);
+    top: var(--ty);
+    width: 20%;
+  }
+  .pb__name {
+    font-size: 12px;
+  }
+  .pd__body {
+    grid-template-columns: 1fr;
+    align-content: start;
+    gap: 28px;
+    padding: 84px 24px 48px;
+  }
+  .pd__photo {
+    justify-self: center;
+    width: min(100%, 42vh);
+  }
+}

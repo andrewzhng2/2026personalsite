@@ -1,0 +1,511 @@
+/* ═════════════════════════ Stage ═════════════════════════ */
+.stage {
+  position: relative;
+}
+.stage__viewport {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+/* ═════════════════════════ Hero ═════════════════════════ */
+.hero {
+  position: absolute;
+  inset: 0;
+}
+
+/* Poster type */
+/* In front of the pillars, inverting whatever it crosses, so every letter
+   stays legible over colour and video alike. */
+.poster {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  mix-blend-mode: difference;
+}
+.poster__layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  visibility: hidden;
+}
+.poster__layer--rest {
+  visibility: visible;
+  font-family: var(--f-sans);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  color: var(--fg);
+}
+.poster__line {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  overflow: clip;
+}
+.poster__text {
+  display: inline-block;
+  white-space: nowrap;
+  font-size: 14vw;
+  line-height: 0.84;
+  padding-block: 0.06em;
+}
+
+/* Pillar rows */
+.hero__row {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: var(--row-w);
+  height: var(--row-h);
+  display: flex;
+  gap: var(--row-gap);
+  z-index: 1;
+}
+.hero__row--ghost {
+  visibility: hidden;
+  pointer-events: none;
+}
+.pillar {
+  position: relative;
+  display: block;
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.9s var(--ease-io);
+}
+.hero__row.has-active .pillar.is-active {
+  flex-grow: 5.5;
+}
+.pillar__fill {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--c);
+  transform-origin: 50% 0;
+  transition: opacity 0.6s var(--ease-soft);
+}
+.hero__row.has-active .pillar:not(.is-active) .pillar__fill {
+  opacity: 0.18;
+}
+.pillar__media {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.6s 0.2s var(--ease-soft);
+}
+.pillar__media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--c);
+  mix-blend-mode: multiply;
+  opacity: 0.35;
+}
+.pillar.is-active .pillar__media {
+  opacity: 1;
+}
+.pillar__num {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  z-index: 2;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.4s,
+    transform 0.6s var(--ease-out);
+}
+.pillar.is-active .pillar__num {
+  opacity: 1;
+  transform: none;
+  transition-delay: 0.35s;
+}
+.pillar.is-active .pillar__num {
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+/* Footer strip of the hero */
+.hero__foot {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: var(--pad);
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  font-size: 14px;
+  color: var(--muted);
+}
+.hero__count b {
+  color: var(--fg);
+  font-weight: 600;
+}
+.hero__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.hero__scroll i {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 38px;
+  background: var(--line);
+  overflow: hidden;
+}
+.hero__scroll i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--fg);
+  animation: scrollcue 1.8s var(--ease-io) infinite;
+}
+@keyframes scrollcue {
+  0% { transform: translateY(-100%); }
+  60%, 100% { transform: translateY(100%); }
+}
+
+/* ─────────── Intro: a white beam splits into seven colours ───────────
+   Runs from first paint, only when <html data-intro="play">. */
+[data-intro="play"] .hero__row:not(.hero__row--ghost) .pillar__fill {
+  --dx: calc((3 - var(--i)) * (var(--row-w) + var(--row-gap)) / 7);
+  animation: prism 1s both;
+  animation-delay: calc(var(--d) * 40ms);
+}
+@keyframes prism {
+  0% {
+    transform: translateX(var(--dx)) scaleY(0);
+    clip-path: inset(0 calc(50% - 1px));
+    background-color: #f4f1ea;
+    animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  36% {
+    transform: translateX(var(--dx)) scaleY(1);
+    clip-path: inset(0 calc(50% - 1px));
+    background-color: #f4f1ea;
+    animation-timing-function: cubic-bezier(0.77, 0, 0.18, 1);
+  }
+  100% {
+    transform: translateX(0) scaleY(1);
+    clip-path: inset(0 0);
+    background-color: var(--c);
+  }
+}
+[data-intro="play"] .hero__row {
+  pointer-events: none;
+}
+[data-intro="play"] .poster__layer--rest {
+  visibility: hidden;
+}
+[data-intro="play"] .site-header,
+[data-intro="play"] .hero__foot {
+  animation: fadein 0.9s 0.75s both;
+}
+@keyframes fadein {
+  from { opacity: 0; }
+}
+
+/* ═════════════════════════ Scene layers ═════════════════════════ */
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  visibility: hidden;
+}
+.layer__inner {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 50%;
+}
+.layer__skin,
+.layer__shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+}
+.layer__skin {
+  background: var(--c);
+}
+.layer__shade {
+  background: #000;
+}
+
+.stage__bars {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  visibility: hidden;
+}
+
+/* Progress rail: every property here is driven by the stage timeline,
+   so it moves exactly with each transition (no CSS transitions). */
+.rail {
+  position: absolute;
+  right: calc(var(--pad) * 0.6);
+  top: 50%;
+  translate: 0 -50%;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 7px;
+  visibility: hidden;
+  pointer-events: none;
+}
+.rail__hit {
+  position: absolute;
+  inset: -4px -10px -4px -14px;
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.rail li {
+  position: relative;
+  width: 3px;
+  height: 22px;
+  background: var(--c);
+  opacity: 0.35;
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.18);
+}
+.rail li span {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  translate: 0 -50%;
+  padding: 4px 8px;
+  border-radius: 99px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(6px);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 500;
+  white-space: nowrap;
+  visibility: hidden;
+}
+
+/* ═════════════════════════ Bar index ═════════════════════════ */
+.bars {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+.bar {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 48px 1fr auto auto 40px;
+  align-items: center;
+  gap: 2vw;
+  padding: 0 var(--pad);
+  background: var(--c);
+  color: var(--ink);
+  overflow: hidden;
+  transition: flex-grow 0.8s var(--ease-io);
+}
+@media (hover: hover) {
+  .bars:hover .bar {
+    flex-grow: 0.75;
+  }
+  .bars .bar:hover {
+    flex-grow: 2.6;
+  }
+}
+.bar__n {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+.bar__name {
+  font-size: clamp(28px, 8vh, 120px);
+  line-height: 1;
+  white-space: nowrap;
+  transform-origin: 0 50%;
+  transition: transform 0.8s var(--ease-io);
+}
+.bar:hover .bar__name {
+  transform: scale(1.2);
+}
+.bar__kicker {
+  font-size: 14px;
+  font-weight: 500;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.bar__thumb {
+  position: relative;
+  width: 0;
+  height: 72%;
+  overflow: hidden;
+  border-radius: 4px;
+  transition: width 0.8s var(--ease-io);
+}
+.bar:hover .bar__thumb {
+  width: 22vw;
+}
+.bar__arrow {
+  font-size: 26px;
+  justify-self: end;
+  transition: transform 0.6s var(--ease-out);
+}
+.bar:hover .bar__arrow {
+  transform: rotate(-45deg);
+}
+
+/* ═════════════════════════ Footer ═════════════════════════ */
+.foot {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 20vh var(--pad) 0;
+  background: var(--bg);
+}
+.foot__kicker {
+  color: var(--muted);
+  font-size: clamp(16px, 1.4vw, 22px);
+  margin-bottom: 1vh;
+}
+.foot__big {
+  display: block;
+  font-weight: 500;
+  letter-spacing: -0.06em;
+}
+.foot__big-line {
+  display: flex;
+  overflow: clip;
+}
+.foot__big-text {
+  display: inline-flex;
+  align-items: flex-start;
+  white-space: nowrap;
+  font-size: 22vw;
+  line-height: 0.82;
+  padding-block: 0.04em;
+}
+.foot__big .ch {
+  transition:
+    color 0.4s,
+    transform 0.7s var(--ease-out);
+  transition-delay: calc(var(--ci) * 35ms);
+}
+/* "Contact" has seven letters: one per pillar. */
+.foot__big:hover .ch:nth-child(1) { color: #2b6bff; }
+.foot__big:hover .ch:nth-child(2) { color: #f4f1ea; }
+.foot__big:hover .ch:nth-child(3) { color: #ff7a1a; }
+.foot__big:hover .ch:nth-child(4) { color: #2fbf71; }
+.foot__big:hover .ch:nth-child(5) { color: #e0312b; }
+.foot__big:hover .ch:nth-child(6) { color: #ffd21f; }
+.foot__big:hover .ch:nth-child(7) { color: #8b4dff; }
+.foot__big:hover .ch {
+  transform: translateY(-4%);
+}
+.foot__arrow {
+  font-size: 0.3em;
+  margin-left: 0.15em;
+  margin-top: 0.25em;
+  letter-spacing: 0;
+  transition: transform 0.7s var(--ease-out);
+}
+.foot__big:hover .foot__arrow {
+  transform: translate(12%, -12%);
+}
+.foot__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px 32px;
+  margin-top: 3vh;
+  padding: 26px 0;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+}
+.foot__links {
+  display: flex;
+  gap: 28px;
+}
+.foot__copy {
+  color: var(--muted);
+}
+.foot__spectrum {
+  display: flex;
+  height: 10px;
+  margin-inline: calc(var(--pad) * -1);
+}
+.foot__spectrum span {
+  flex: 1;
+  background: var(--c);
+}
+
+/* ═════════════════════════ Phone ═════════════════════════ */
+@media (max-width: 760px) {
+  .hero__row.has-active .pillar.is-active {
+    flex-grow: 4;
+  }
+  .bar {
+    grid-template-columns: 28px 1fr 24px;
+    gap: 12px;
+  }
+  .bar__kicker,
+  .bar__thumb {
+    display: none;
+  }
+  .bar__name {
+    font-size: min(6.4vh, 8vw);
+  }
+  .rail li span {
+    display: none;
+  }
+  .foot__links {
+    gap: 18px;
+  }
+}
+
+/* ═════════════════════════ Reduced motion: a plain stacked page ═════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .stage__viewport {
+    height: auto;
+    overflow: visible;
+  }
+  .hero {
+    position: relative;
+    height: 100vh;
+  }
+  .layer {
+    position: relative;
+    visibility: visible;
+  }
+  .layer__inner {
+    position: relative;
+  }
+  .stage__bars {
+    position: relative;
+    visibility: visible;
+    height: 100vh;
+  }
+  .rail {
+    display: none;
+  }
+  .pillar,
+  .pillar__fill,
+  .bar {
+    transition: none;
+  }
+}

@@ -1,0 +1,893 @@
+/* ═════════════════════════ Exploration page: pin the photo ═════════════════════════ */
+.xp {
+  --night: #0b0620;
+  --deep: #150a35;
+  --lilac: #c9a8ff;
+  --paper: #f7f3ea;
+  --hand-ink: #2b2350;
+  --tack: #ff4d7e;
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: var(--pad);
+  background: var(--night);
+  color: #ede4ff;
+  isolation: isolate;
+  overflow-x: clip;
+}
+.xp__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(rgba(237, 228, 255, 0.5) 0.8px, transparent 1.2px) 0 0 / 140px 140px,
+    radial-gradient(rgba(237, 228, 255, 0.3) 0.6px, transparent 1px) 70px 50px / 90px 90px,
+    radial-gradient(70% 60% at 30% 35%, rgba(139, 77, 255, 0.22), transparent 70%),
+    radial-gradient(50% 50% at 85% 80%, rgba(80, 40, 200, 0.2), transparent 70%),
+    linear-gradient(var(--night), var(--deep));
+  pointer-events: none;
+}
+.xp-top,
+.xp-game,
+.xp-next {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── Opening ── */
+.xp-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: calc(var(--pad) + 84px) var(--pad) clamp(20px, 4vh, 44px);
+}
+.xp-top__title {
+  font-family: var(--f-explore);
+  font-weight: 800;
+  font-size: clamp(40px, 7.2vw, 124px);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: #fff;
+  white-space: nowrap;
+}
+.xp-top__side {
+  max-width: 340px;
+  padding-bottom: 0.4em;
+}
+.xp-top__kicker {
+  font-family: var(--f-hand);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--lilac);
+}
+.xp-top__how {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(237, 228, 255, 0.65);
+}
+
+/* ── Game layout: map left, table right ── */
+.xp-game {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(320px, 29vw, 440px);
+  gap: clamp(28px, 3.4vw, 64px);
+  align-items: center;
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+.xp-game__map {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ── The map ── */
+.wm {
+  position: relative;
+  width: 100%;
+  container-type: inline-size;
+  border-radius: 14px;
+  background:
+    radial-gradient(80% 90% at 50% 40%, rgba(139, 77, 255, 0.12), transparent 70%),
+    #0e0726;
+  box-shadow:
+    inset 0 0 0 1px rgba(201, 168, 255, 0.16),
+    0 30px 80px rgba(0, 0, 0, 0.45);
+}
+.wm__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+}
+.wm__grid line {
+  stroke: rgba(201, 168, 255, 0.08);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.wm__grid line.is-equator {
+  stroke: rgba(201, 168, 255, 0.16);
+  stroke-dasharray: 3 5;
+}
+.wm__land {
+  fill: #4a27a6;
+  stroke: #9d6bff;
+  stroke-width: 0.6;
+  stroke-opacity: 0.55;
+  stroke-linejoin: round;
+}
+.wm__route-line {
+  fill: none;
+  stroke: #eadcff;
+  stroke-width: 1.4;
+  stroke-dasharray: 1 5;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.wm__route-mask {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 12;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: wm-draw 1.6s var(--ease-out) forwards;
+}
+@keyframes wm-draw {
+  to { stroke-dashoffset: 0; }
+}
+.wm__jet {
+  fill: #fff;
+  filter: drop-shadow(0 0 3px rgba(201, 168, 255, 0.9));
+}
+
+/* Home: Toronto */
+.wm__home {
+  position: absolute;
+  z-index: 2;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.wm__home i {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
+}
+.wm__home i::after {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  border: 1px solid #fff;
+  animation: wm-ping 2.4s var(--ease-out) infinite;
+}
+.wm__home b {
+  position: absolute;
+  right: 9px;
+  top: -6px;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.7);
+}
+@keyframes wm-ping {
+  from { transform: scale(1); opacity: 0.9; }
+  to { transform: scale(3.2); opacity: 0; }
+}
+
+/* A pinned city: tack at the true spot, mini print hanging off it. */
+.wm__pin {
+  position: absolute;
+  z-index: 3;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.35s, visibility 0s 0.35s;
+}
+.wm__pin.is-on {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.35s;
+}
+.wm__pin:hover,
+.wm__pin:focus-visible {
+  z-index: 5;
+}
+.wm__tack {
+  position: absolute;
+  z-index: 2;
+  left: -5px;
+  top: -5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffc2d3, var(--tack) 45%, #b3123f);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+.wm__mini {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: -2px;
+  width: max(30px, 4.6cqw);
+  /* cqw, not %: the pin it hangs from has no width. */
+  padding: max(2px, 0.32cqw) max(2px, 0.32cqw) max(7px, 1.1cqw);
+  border-radius: 2px;
+  background: var(--paper);
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.5);
+  translate: -50% 0;
+  rotate: -4deg;
+  transform-origin: 50% 0;
+  transition: scale 0.4s var(--ease-out), rotate 0.4s var(--ease-out);
+}
+.wm__pin[data-hang="left"] .wm__mini {
+  top: 0;
+  left: -6px;
+  translate: -100% -50%;
+  rotate: 3deg;
+  transform-origin: 100% 50%;
+}
+.wm__pin:hover .wm__mini,
+.wm__pin:focus-visible .wm__mini {
+  scale: 1.7;
+  rotate: 0deg;
+}
+.wm__pin:focus-visible {
+  outline: none;
+}
+.wm__pin:focus-visible .wm__mini {
+  outline: 2px solid var(--lilac);
+  outline-offset: 2px;
+}
+.wm__mini-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 46 / 62;
+  overflow: hidden;
+  background: #1a0f3d;
+}
+.wm__label {
+  position: absolute;
+  left: 0;
+  bottom: 9px;
+  translate: -50% 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(21, 10, 53, 0.92);
+  font-size: 11px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+.wm__pin:hover .wm__label,
+.wm__pin:focus-visible .wm__label {
+  opacity: 1;
+}
+/* Phones: tacks only; the prints below carry the names. */
+.wm__pin.is-dot .wm__label {
+  display: none;
+}
+.wm__pin.is-dot .wm__tack {
+  left: -3.5px;
+  top: -3.5px;
+  width: 7px;
+  height: 7px;
+}
+
+/* Crosshair at the pointer while a print is dragged: above the print itself. */
+html.is-dragging .cursor {
+  opacity: 0;
+}
+.xp-aim {
+  position: fixed;
+  z-index: 5000;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.xp-aim[data-on="true"] {
+  opacity: 1;
+}
+.xp-aim i {
+  position: absolute;
+  left: -14px;
+  top: -14px;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 1px rgba(11, 6, 32, 0.6), inset 0 0 0 1px rgba(11, 6, 32, 0.6);
+}
+.xp-aim i::before,
+.xp-aim i::after {
+  content: "";
+  position: absolute;
+  background: #fff;
+  box-shadow: 0 0 0 1px rgba(11, 6, 32, 0.5);
+}
+.xp-aim i::before {
+  left: 50%;
+  top: -6px;
+  bottom: -6px;
+  width: 1px;
+}
+.xp-aim i::after {
+  top: 50%;
+  left: -6px;
+  right: -6px;
+  height: 1px;
+}
+.xp-aim span {
+  position: absolute;
+  left: 20px;
+  top: 14px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgba(11, 6, 32, 0.85);
+  font-family: var(--f-career);
+  font-size: 10px;
+  white-space: nowrap;
+  color: var(--lilac);
+}
+
+/* ── Progress under the map ── */
+.xp-progress {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: 13px;
+  color: rgba(237, 228, 255, 0.6);
+}
+.xp-progress__count {
+  font-family: var(--f-explore);
+  font-size: 13px;
+}
+.xp-progress__count b {
+  font-weight: 700;
+  color: #fff;
+}
+.xp-progress__dots {
+  display: flex;
+  gap: 6px;
+}
+.xp-progress__dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 168, 255, 0.5);
+  transition: background 0.4s, box-shadow 0.4s, border-color 0.4s;
+}
+.xp-progress__dots i.is-on {
+  border-color: var(--tack);
+  background: var(--tack);
+  box-shadow: 0 0 8px var(--tack);
+}
+.xp-progress__hint {
+  margin-left: auto;
+  font-family: var(--f-hand);
+  font-size: 19px;
+  color: var(--lilac);
+}
+
+/* ── An instax print ── */
+.pc {
+  position: relative;
+  display: block;
+  padding: 6.5% 6.5% 0;
+  border-radius: 3px;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.5), transparent 40%),
+    var(--paper);
+  box-shadow:
+    0 12px 26px rgba(0, 0, 0, 0.42),
+    0 1px 1px rgba(0, 0, 0, 0.25);
+  color: var(--hand-ink);
+  container-type: inline-size;
+}
+.pc__photo {
+  position: relative;
+  display: block;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+}
+.pc__caption {
+  display: block;
+  padding: 4cqw 2cqw 7cqw;
+  font-family: var(--f-hand);
+  font-weight: 700;
+  font-size: 11cqw;
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  rotate: -1.5deg;
+}
+
+/* The photo, as ASCII art until it develops. */
+.ascii {
+  position: relative;
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  background: #170c38;
+  container-type: inline-size;
+}
+.ascii__photo {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+}
+.ascii__text {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  font-family: var(--f-career), ui-monospace, monospace;
+  line-height: 1;
+  letter-spacing: 0;
+  white-space: pre;
+  overflow: hidden;
+  color: #cdb6ff;
+  user-select: none;
+}
+
+/* ── The table of prints ── */
+.xp-table {
+  --cw: clamp(108px, 8.4vw, 140px);
+  --ch: calc(var(--cw) * 86 / 54);
+  position: relative;
+  height: clamp(470px, 64vh, 640px);
+}
+.xp-card {
+  position: absolute;
+  left: calc((100% - var(--cw)) * var(--l));
+  top: calc((100% - var(--ch)) * var(--t));
+  width: var(--cw);
+  touch-action: none;
+  cursor: grab;
+}
+.xp-card .pc {
+  rotate: var(--r);
+  transition:
+    rotate 0.35s var(--ease-out),
+    scale 0.35s var(--ease-out),
+    box-shadow 0.35s;
+}
+.xp-card:hover .pc {
+  scale: 1.03;
+}
+.xp-card.is-held {
+  cursor: grabbing;
+}
+.xp-card.is-held .pc {
+  rotate: 0deg;
+  scale: 1.07;
+  box-shadow:
+    0 28px 50px rgba(0, 0, 0, 0.55),
+    0 1px 1px rgba(0, 0, 0, 0.25);
+}
+.xp-card.is-over .pc {
+  opacity: 0.55;
+  transition: opacity 0.2s;
+}
+.xp-card.is-flying {
+  pointer-events: none;
+}
+.xp-card.is-flying .pc {
+  rotate: 0deg;
+  scale: 1;
+}
+.xp-card.is-gone {
+  visibility: hidden;
+  pointer-events: none;
+}
+.xp-card__show {
+  position: absolute;
+  top: -9px;
+  right: -10px;
+  z-index: 2;
+  padding: 3px 9px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lilac);
+  color: #1b0d45;
+  font-family: var(--f-hand);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.1;
+  cursor: pointer;
+  opacity: 0;
+  translate: 0 4px;
+  transition: opacity 0.25s, translate 0.25s;
+}
+.xp-card:hover .xp-card__show,
+.xp-card__show:focus-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+.xp-card.is-held .xp-card__show,
+.xp-card.is-flying .xp-card__show {
+  opacity: 0;
+}
+.xp-card__stamp {
+  position: absolute;
+  left: 8%;
+  right: 8%;
+  top: 30%;
+  padding: 5px 4px;
+  border: 2px solid currentColor;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.9);
+  font-family: var(--f-career);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.04em;
+  text-align: center;
+  text-transform: uppercase;
+  opacity: 0;
+  pointer-events: none;
+}
+.xp-card__stamp[data-kind="bad"] {
+  color: #e0203f;
+}
+.xp-card__stamp[data-kind="good"] {
+  color: #12985f;
+}
+
+/* ── All nine pinned ── */
+.xp-done {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+  animation: xp-rise 0.9s var(--ease-out) 1.2s both;
+}
+.xp-done__line {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--f-explore);
+  font-size: clamp(16px, 1.4vw, 22px);
+  color: rgba(237, 228, 255, 0.7);
+}
+.xp-done__line span {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
+}
+.xp-done__line b {
+  font-size: 2.6em;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.xp-done__again {
+  align-self: flex-start;
+  padding: 12px 22px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--lilac);
+  color: #1b0d45;
+  font-family: var(--f-explore);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.3s, scale 0.3s var(--ease-out);
+}
+.xp-done__again:hover {
+  background: #fff;
+  scale: 1.04;
+}
+@keyframes xp-rise {
+  from { opacity: 0; translate: 0 24px; }
+}
+
+/* ── Onward ── */
+.xp-next {
+  display: flex;
+  flex-direction: column;
+  gap: var(--row-gap, 16px);
+  max-width: 1480px;
+  margin: clamp(80px, 14vh, 160px) auto 0;
+  padding: 0 var(--pad);
+}
+
+/* ── Opened city ── */
+.cm {
+  /* Above the header (60), below the grain and page wipe (90+). */
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  --lilac: #c9a8ff;
+  --paper: #f7f3ea;
+  --hand-ink: #2b2350;
+  --night: #0b0620;
+  display: grid;
+  place-items: center;
+}
+.cm__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(8, 4, 22, 0.8);
+  backdrop-filter: blur(6px);
+}
+.cm__body {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto minmax(0, 430px);
+  gap: clamp(28px, 4vw, 64px);
+  align-items: center;
+  max-width: min(1000px, 94vw);
+  max-height: 92vh;
+  padding: clamp(24px, 3vw, 44px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  color: #ede4ff;
+}
+.cm__print {
+  width: clamp(240px, 30vw, 380px);
+}
+.cm__loc {
+  font-family: var(--f-career);
+  font-size: 12px;
+  color: var(--lilac);
+}
+.cm__title {
+  margin-top: 8px;
+  font-family: var(--f-explore);
+  font-weight: 800;
+  font-size: clamp(34px, 4.4vw, 62px);
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+.cm__country {
+  margin-top: 4px;
+  font-family: var(--f-hand);
+  font-size: 28px;
+  color: var(--lilac);
+}
+.cm__facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 10px 28px;
+  margin-top: 22px;
+}
+.cm__facts div {
+  display: contents;
+}
+.cm__facts dt {
+  padding-top: 2px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(201, 168, 255, 0.75);
+}
+.cm__facts dd {
+  font-size: 15px;
+}
+.cm__story {
+  margin-top: 18px;
+  font-size: 15px;
+  line-height: 1.65;
+  color: rgba(237, 228, 255, 0.82);
+}
+.cm__extras {
+  display: flex;
+  gap: 18px;
+  margin-top: 26px;
+}
+.cm__extra {
+  position: relative;
+  display: block;
+  width: clamp(110px, 11vw, 150px);
+  padding: 6px 6px 20px;
+  background: var(--paper);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.45);
+}
+.cm__extra::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  z-index: 1;
+  width: 46px;
+  height: 16px;
+  translate: -50% 0;
+  rotate: -3deg;
+  background: rgba(201, 168, 255, 0.55);
+}
+.cm__extra-photo {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #1a0f3d;
+}
+.cm__close {
+  position: absolute;
+  right: 8px;
+  top: 8px;
+  width: 42px;
+  height: 42px;
+  border: 1px solid rgba(237, 228, 255, 0.35);
+  border-radius: 50%;
+  background: rgba(11, 6, 32, 0.6);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s;
+}
+.cm__close:hover,
+.cm__close:focus-visible {
+  background: #fff;
+  color: var(--night);
+}
+
+/* ── Planes and trains, behind everything ── */
+.tl {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.tl__plane {
+  position: absolute;
+  left: -24px;
+  top: -24px;
+  width: 48px;
+  height: 48px;
+  opacity: 0;
+  fill: rgba(237, 228, 255, 0.95);
+  will-change: transform;
+}
+.tl__plane svg {
+  position: relative;
+  display: block;
+}
+.tl__trail {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  width: 180px;
+  height: 2px;
+  margin-top: -1px;
+  background: linear-gradient(to left, rgba(237, 228, 255, 0.45), transparent);
+  border-radius: 2px;
+}
+.tl__track {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 14px;
+  height: 6px;
+  opacity: 0;
+  border-top: 1px solid rgba(201, 168, 255, 0.4);
+  border-bottom: 1px solid rgba(201, 168, 255, 0.4);
+  background: repeating-linear-gradient(90deg, rgba(201, 168, 255, 0.35) 0 2px, transparent 2px 14px);
+}
+.tl__train {
+  position: absolute;
+  left: 0;
+  bottom: 17px;
+  opacity: 0;
+  will-change: transform;
+}
+.tl__train-svg {
+  display: block;
+}
+.tl__car {
+  fill: #2a1468;
+  stroke: rgba(201, 168, 255, 0.75);
+  stroke-width: 1;
+}
+.tl__engine {
+  fill: #3a1d8c;
+}
+.tl__window {
+  fill: rgba(255, 228, 160, 0.85);
+}
+.tl__lamp {
+  fill: #fff6c8;
+  filter: drop-shadow(0 0 4px #fff6c8);
+}
+.tl__wheel {
+  fill: #0b0620;
+  stroke: rgba(201, 168, 255, 0.75);
+  stroke-width: 1;
+}
+
+/* ── Phones: no game, every place already pinned ── */
+.xp-game--narrow {
+  display: block;
+}
+.xp-prints {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px 18px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.xp-print {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.xp-prints li:nth-child(odd) .pc {
+  rotate: -2.5deg;
+}
+.xp-prints li:nth-child(even) .pc {
+  rotate: 2deg;
+  translate: 0 14px;
+}
+
+@media (max-width: 760px) {
+  .xp-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .xp-top__title {
+    font-size: 9.6vw;
+  }
+  .wm__home b {
+    display: none;
+  }
+  .cm {
+    place-items: start center;
+  }
+  .cm__body {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    max-height: 100vh;
+    padding-top: 64px;
+  }
+  .cm__print {
+    width: min(78vw, 320px);
+  }
+  .cm__info {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wm__route-mask {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+  .wm__home i::after {
+    animation: none;
+  }
+  .xp-done {
+    animation: none;
+  }
+}

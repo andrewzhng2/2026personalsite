@@ -1,0 +1,571 @@
+/* ═════════════════════════ Career page: git graph ═════════════════════════ */
+.career {
+  --navy: #050c22;
+  --blue: #2b6bff;
+  --led: #3dff9a;
+  --trunk: #2b6bff;
+  --side: rgba(110, 145, 255, 0.4);
+  position: relative;
+  min-height: 100vh;
+  padding-bottom: 24vh;
+  background: var(--navy);
+  color: #dce6ff;
+  font-family: var(--f-career);
+  isolation: isolate;
+}
+.career__bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(rgba(120, 150, 255, 0.18) 1px, transparent 1.3px) 0 0 / 28px 28px,
+    radial-gradient(60% 50% at 50% 30%, rgba(43, 107, 255, 0.16), transparent 70%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 40%, transparent 95%);
+  pointer-events: none;
+}
+
+/* ── Opening ── */
+.career-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(var(--pad) + 84px) var(--pad) clamp(28px, 5vh, 56px);
+}
+.career-top__title {
+  font-weight: 700;
+  font-size: clamp(56px, 8.5vw, 136px);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+  color: #fff;
+}
+.career-top__term {
+  margin: 0;
+  font-family: var(--f-career);
+  font-size: clamp(12px, 0.95vw, 14px);
+  line-height: 1.6;
+  color: #8fa8e8;
+  white-space: pre;
+}
+
+/* ── Tree frame ── */
+.tree {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 var(--pad);
+}
+.tree__head {
+  display: flex;
+  justify-content: center;
+}
+.tree__head .job {
+  width: min(440px, 100%);
+}
+.tree__fork {
+  display: block;
+  width: 100%;
+  height: clamp(80px, 12vh, 130px);
+  overflow: visible;
+}
+.fork {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.fork--main {
+  stroke: var(--trunk);
+  stroke-width: 2;
+}
+.fork--side {
+  stroke: var(--side);
+  stroke-width: 1.2;
+}
+.tree__tabs {
+  display: none;
+}
+
+/* Three equal lanes, no gap, so the fork's ends (1/6, 1/2, 5/6) land on each lane's centre. */
+.tree__lanes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  align-items: start;
+}
+.lane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-inline: clamp(8px, 1.4vw, 24px);
+}
+.lane .job {
+  width: min(340px, 100%);
+}
+.lane--left .job,
+.lane--right .job {
+  width: min(290px, 100%);
+}
+
+/* ── Lane names: a small tag floating where the fork lands ── */
+.lane__name {
+  padding: 4px 10px;
+  border: 1px solid var(--side);
+  border-radius: 999px;
+  background: var(--navy);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #8fa8e8;
+  white-space: nowrap;
+  animation: float 4s ease-in-out infinite;
+}
+.lane__name::before {
+  content: "⎇ ";
+  color: var(--led);
+}
+.lane--main .lane__name {
+  border-color: var(--blue);
+  color: #fff;
+  box-shadow: 0 0 18px rgba(43, 107, 255, 0.35);
+}
+.lane--right .lane__name {
+  animation-delay: -2s;
+}
+
+@keyframes float {
+  50% { translate: 0 -3px; }
+}
+
+/* ── Links between roles ── */
+.lane__link {
+  position: relative;
+  width: 2px;
+  height: clamp(36px, 6vh, 60px);
+}
+.lane__line {
+  position: absolute;
+  inset: 0;
+  background: var(--trunk);
+  transform-origin: 50% 0;
+}
+.lane--left .lane__link,
+.lane--right .lane__link {
+  width: 1.2px;
+}
+.lane--left .lane__line,
+.lane--right .lane__line {
+  background: var(--side);
+}
+.lane__pulse {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: #b9d0ff;
+  box-shadow: 0 0 10px 2px rgba(120, 160, 255, 0.85);
+  opacity: 0;
+}
+/* Data flows up the trunk, from older roles toward HEAD. */
+.lane--main .lane__link.is-live .lane__pulse {
+  animation: flow-up 1.8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.lane--main .lane__link:nth-child(4n) .lane__pulse {
+  animation-delay: 0.6s;
+}
+
+@keyframes flow-up {
+  0% { top: 100%; opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { top: 0%; opacity: 0; }
+}
+
+/* ── A role ── */
+.job {
+  position: relative;
+  border-radius: 10px;
+  color: #e6edff;
+}
+.job__fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(16, 32, 86, 0.72);
+  backdrop-filter: blur(4px);
+}
+.job__trace {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.job__outline {
+  fill: none;
+  stroke: rgba(140, 170, 255, 0.55);
+  stroke-width: 1.2;
+}
+.job__head {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.job__head:focus-visible {
+  outline: 2px solid var(--led);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+.job__thumb {
+  position: relative;
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0d1a44;
+  box-shadow: 0 0 0 1px rgba(140, 170, 255, 0.35);
+}
+.job__thumb .media,
+.job__photo .media {
+  object-fit: cover;
+  filter: grayscale(0.35) contrast(1.05);
+}
+.job__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+.job__title {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  color: #fff;
+}
+.job__co {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: #7f98d8;
+}
+.job__led {
+  flex: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--led);
+  box-shadow: 0 0 8px var(--led);
+  animation: blink 2.4s steps(1) infinite;
+}
+.lane .job:nth-child(4n + 1) .job__led {
+  animation-delay: 0.8s;
+}
+.job__toggle {
+  flex: none;
+  align-self: flex-start;
+  font-size: 12px;
+  color: #7f98d8;
+  transition: color 0.3s;
+}
+.job__head:hover .job__toggle,
+.job.is-open .job__toggle {
+  color: #fff;
+}
+.job:hover .job__outline {
+  stroke: rgba(185, 208, 255, 0.9);
+}
+
+/* Opened: grows in place. */
+.job__body {
+  position: relative;
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.55s var(--ease-out);
+}
+.job.is-open .job__body {
+  grid-template-rows: 1fr;
+}
+.job__inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 16px;
+  opacity: 0;
+  transition: opacity 0.3s, padding 0.55s var(--ease-out);
+}
+.job.is-open .job__inner {
+  padding-bottom: 18px;
+  opacity: 1;
+  transition: opacity 0.45s 0.15s, padding 0.55s var(--ease-out);
+}
+.job__photo {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  background: #0d1a44;
+  box-shadow: 0 0 0 1px rgba(140, 170, 255, 0.3);
+}
+.job__when {
+  margin-top: 14px;
+  font-size: 12px;
+  color: var(--led);
+}
+.job__summary {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #dce6ff;
+}
+.job__bullets {
+  margin-top: 10px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #a9bbec;
+}
+.job__bullets li {
+  position: relative;
+  padding-left: 18px;
+}
+.job__bullets li + li {
+  margin-top: 4px;
+}
+.job__bullets li::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  color: var(--blue);
+}
+.job__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+.job__tags li {
+  padding: 3px 8px;
+  border: 1px solid rgba(140, 170, 255, 0.35);
+  border-radius: 4px;
+  font-size: 11px;
+  color: #b9cbff;
+}
+
+/* HEAD: the current role. */
+.job--head .job__fill {
+  background: var(--blue);
+  backdrop-filter: none;
+  box-shadow: 0 0 60px rgba(43, 107, 255, 0.35);
+}
+.job--head .job__outline {
+  stroke: #b6caff;
+}
+.job--head .job__head {
+  padding: 20px 22px;
+}
+.job--head .job__thumb {
+  width: 60px;
+  height: 60px;
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5);
+}
+.job--head .job__title {
+  font-size: clamp(17px, 1.5vw, 21px);
+}
+.job--head .job__co,
+.job--head .job__toggle {
+  color: #dce6ff;
+}
+.job--head .job__led {
+  animation: led-pulse 1.6s ease-in-out infinite;
+}
+.job--head .job__inner {
+  padding-inline: 22px;
+}
+.job--head .job__summary,
+.job--head .job__bullets {
+  color: #fff;
+}
+.job--head .job__bullets li::before {
+  color: var(--led);
+}
+.job--head .job__tags li {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+}
+.job--head .job__photo {
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.4);
+}
+.job__tag {
+  position: absolute;
+  top: -10px;
+  right: 16px;
+  z-index: 1;
+  padding: 2px 8px;
+  border: 1px solid var(--led);
+  border-radius: 4px;
+  background: var(--navy);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--led);
+}
+
+@keyframes led-pulse {
+  50% {
+    opacity: 0.35;
+    box-shadow: 0 0 2px var(--led);
+  }
+}
+
+/* Side lanes: quieter than the trunk. */
+.lane--left .job__fill,
+.lane--right .job__fill {
+  background: rgba(12, 24, 64, 0.6);
+}
+.lane--left .job__outline,
+.lane--right .job__outline {
+  stroke: rgba(140, 170, 255, 0.3);
+  stroke-width: 1;
+}
+.lane--left .job__head,
+.lane--right .job__head {
+  gap: 12px;
+  padding: 11px 13px;
+}
+.lane--left .job__thumb,
+.lane--right .job__thumb {
+  width: 40px;
+  height: 40px;
+  opacity: 0.85;
+}
+.lane--left .job__title,
+.lane--right .job__title {
+  font-size: 13px;
+  font-weight: 500;
+  color: #c4d2f6;
+}
+.lane--left .job__co,
+.lane--right .job__co {
+  font-size: 11px;
+  color: #6b82c0;
+}
+.lane--left .job__led,
+.lane--right .job__led {
+  width: 5px;
+  height: 5px;
+  opacity: 0.6;
+}
+.lane--left .job__inner,
+.lane--right .job__inner {
+  padding-inline: 13px;
+}
+.lane--left .job.is-open .job__title,
+.lane--right .job.is-open .job__title {
+  color: #fff;
+}
+
+/* ── Phone: one lane at a time ── */
+@media (max-width: 760px) {
+  .career-top {
+    flex-direction: column;
+    align-items: flex-start;
+    padding-top: calc(var(--pad) + 64px);
+  }
+  .career-top__title {
+    font-size: 17vw;
+  }
+  .tree__fork {
+    display: none;
+  }
+  .tree__tabs {
+    position: relative;
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    padding: 36px 0;
+  }
+  /* Stems: HEAD down to the tabs, and the tabs down to the lane. */
+  .tree__tabs::before,
+  .tree__tabs::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    width: 2px;
+    height: 36px;
+    margin-left: -1px;
+    background: var(--trunk);
+  }
+  .tree__tabs::before {
+    top: 0;
+  }
+  .tree__tabs::after {
+    bottom: 0;
+  }
+  .tree__tab {
+    position: relative;
+    z-index: 1;
+    padding: 7px 12px;
+    border: 1px solid rgba(140, 170, 255, 0.35);
+    border-radius: 999px;
+    background: var(--navy);
+    color: #8fa8e8;
+    font: inherit;
+    font-size: 12px;
+  }
+  .tree__tab[aria-pressed="true"] {
+    border-color: var(--blue);
+    background: var(--blue);
+    color: #fff;
+  }
+  .tree__lanes {
+    grid-template-columns: 1fr;
+  }
+  .lane {
+    padding-inline: 0;
+  }
+  .lane__name {
+    display: none;
+  }
+  .lane > .lane__link:first-of-type {
+    display: none;
+  }
+  .tree[data-show="main"] .lane:not(.lane--main),
+  .tree[data-show="left"] .lane:not(.lane--left),
+  .tree[data-show="right"] .lane:not(.lane--right) {
+    display: none;
+  }
+  .lane .job,
+  .lane--left .job,
+  .lane--right .job {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lane__pulse {
+    display: none;
+  }
+  .lane__name {
+    animation: none;
+  }
+  .job__body,
+  .job__inner {
+    transition: none;
+  }
+  .job__led {
+    animation: none;
+  }
+}
