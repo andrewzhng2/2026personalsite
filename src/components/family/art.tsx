@@ -16,7 +16,7 @@ export function NoteBody({ note }: { note: Note }) {
         )}
       </p>
       {note.text && <p className="fm-pop__text">{note.text}</p>}
-      {note.todo && process.env.NODE_ENV !== "production" && <p className="fm-pop__todo">To fill in: {note.todo}</p>}
+      {note.todo && process.env.NODE_ENV !== "production" && <p className="fm-pop__todo"> {note.todo}</p>}
     </>
   );
 }

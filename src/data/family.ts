@@ -73,17 +73,17 @@ export const NOTES: Record<string, Note> = {
   "mine.ball": {
     title: "The ball by the bed",
     text: "Basketball.",
-    todo: "the court, the team, the story.",
+    todo: "Miami Heat, 06, D Wade MVP",
   },
   "mine.films": {
     title: "Film posters",
     text: "Films.",
-    todo: "which ones, and why.",
+    todo: "Django Unchained and Scott Pilgrim!.",
   },
   "mine.rap": {
     title: "Kendrick on the wall",
     text: "Kendrick Lamar.",
-    todo: "the album that hit first.",
+    todo: "GKMC",
   },
   "mine.horse": {
     title: "A paper horse in the window",
@@ -95,18 +95,18 @@ export const NOTES: Record<string, Note> = {
   "bro.books": {
     title: "The philosophy shelf",
     zh: "哥哥",
-    text: "My brother reads philosophy.",
-    todo: "the book he keeps pressing on everyone.",
+    text: "My brother, the philosopher.",
+    todo: "Nietzche, Schopenhauer, Hegel.",
   },
   "bro.weights": {
     title: "Dumbbells by the bed",
     text: "He lifts.",
-    todo: "the story here.",
+    todo: "3 plate bench (flexing for him)",
   },
   "bro.rap": {
     title: "Jay-Z on the wall",
     text: "His side of the wall was Jay-Z. Mine was Kendrick.",
-    todo: "the argument you two still have.",
+    todo: "It's GOAT status or no status",
   },
 
   // ── Dad's office ──
@@ -114,7 +114,7 @@ export const NOTES: Record<string, Note> = {
     title: "Dad's books",
     zh: "爸爸",
     text: "Dad reads.",
-    todo: "the books on his shelf, and the one he handed you.",
+    todo: "History, Economics, Pure mathematics, etc.",
   },
   "dad.whiteboard": {
     title: "The whiteboard",
@@ -123,7 +123,7 @@ export const NOTES: Record<string, Note> = {
   "dad.tea": {
     title: "His tea",
     text: "A cup on the desk.",
-    todo: "what he drinks.",
+    todo: "tea on tea",
   },
 
   // ── Garage ──
@@ -133,8 +133,8 @@ export const NOTES: Record<string, Note> = {
   },
   "garage.keys": {
     title: "Keys on the hook",
-    text: "",
-    todo: "why this car matters to you.",
+    text: "Boston, Cleveland, Montreal",
+    todo: "The roadtrips!",
   },
 
   // ── Chess room ──
@@ -153,12 +153,12 @@ export const NOTES: Record<string, Note> = {
     title: "The mic",
     zh: "妈妈",
     text: "Mom sings.",
-    todo: "her song.",
+    todo: "Ni Shi Feng Er, Wo Shi Sha",
   },
   "mom.fan": {
     title: "Her dance fan",
     text: "And dances.",
-    todo: "where she dances, and with whom.",
+    todo: "She be dancin with her dance group.",
   },
   "mom.paintings": {
     title: "Her watercolours",
@@ -168,17 +168,17 @@ export const NOTES: Record<string, Note> = {
   // ── Kitchen ──
   "kitchen.menu": {
     title: "Tonight's menu",
-    text: "I host dinner parties. Tap the menu to flip through past ones.",
+    text: "Hosting dinner parties. Tap the menu to flip through past ones.",
   },
   "kitchen.knives": {
     title: "The knife roll",
     text: "From my formal culinary training.",
-    todo: "the knife you reach for first.",
+    todo: "Global Gyuto",
   },
   "kitchen.cert": {
     title: "The certificate",
     text: "My formal culinary training.",
-    todo: "the course, where, and what it taught you.",
+    todo: "George Brown Culinary Arts!",
   },
   "kitchen.fu": {
     title: "福, upside down",
@@ -190,7 +190,7 @@ export const NOTES: Record<string, Note> = {
   "yard.grill": {
     title: "The grill",
     zh: "烤",
-    text: "Every summer, the annual BBQ. Tap the skewers to flip them.",
+    text: "My annual BBQ. Tap the skewers to flip them.",
   },
   "yard.sign": {
     title: "Who came",
@@ -205,7 +205,7 @@ export const NOTES: Record<string, Note> = {
   "basement.tv": {
     title: "The TV",
     zh: "哥哥 & me",
-    text: "Where my brother and I grew up: controllers, and the Raptors. Tap the TV to change the channel.",
+    text: "Where my brother and I grew up: controllers, and the NBA. Tap the TV to change the channel.",
   },
   "basement.hoop": {
     title: "The door hoop",
@@ -214,14 +214,14 @@ export const NOTES: Record<string, Note> = {
   "basement.jerseys": {
     title: "Jerseys",
     text: "",
-    todo: "whose, and from when.",
+    todo: "Lebron and D Wade obviously.",
   },
 };
 
 /** Basement TV channels. */
 export const TV_CHANNELS = [
-  { id: "2k", label: "NBA 2K", line: "Controller in hand, my brother beside me.", todo: "the team you always picked" },
-  { id: "raptors", label: "Raptors · 2019", line: "Watching the Raptors' 2019 run from this couch.", todo: "the shot you remember" },
+  { id: "2k", label: "NBA 2K", line: "Controller in hand.", todo: "Miami Heat" },
+  { id: "raptors", label: "Raptors · 2019", line: "Watching the Raptors' 2019 run from this couch.", todo: "the Kawhi bounce" },
 ] as const;
 
 export interface Standing {
@@ -234,15 +234,14 @@ export interface Standing {
 /** Chess tournaments hosted in the downstairs office. Add a new one to the end. */
 export const CHESS_TOURNAMENTS: { name: string; date: string; standings: Standing[]; placeholder?: true }[] = [
   {
-    // TODO(Andrew): real players, records and winner.
     name: "Tournament I",
-    date: "TBD",
+    date: "July 2026",
     placeholder: true,
     standings: [
-      { name: "Player A", w: 4, l: 0, d: 0 },
-      { name: "Player B", w: 3, l: 1, d: 0 },
-      { name: "Player C", w: 1, l: 2, d: 1 },
-      { name: "Player D", w: 0, l: 3, d: 1 },
+      { name: "Anthony Chu", w: 5, l: 0, d: 0 },
+      { name: "Brandon Chung", w: 4, l: 1, d: 0 },
+      { name: "Dylan Chipun", w: 3, l: 2, d: 0 },
+      { name: "Andrew Zhang", w: 2, l: 3, d: 0 },
     ],
   },
 ];
@@ -253,28 +252,27 @@ export const points = (s: Standing) => s.w + s.d / 2;
 /** Dinner-party menus. */
 export const MENUS: { title: string; date: string; courses: string[]; placeholder?: true }[] = [
   // TODO(Andrew): real menus.
-  { title: "Dinner party I", date: "TBD", placeholder: true, courses: ["First course", "Second course", "Main", "Dessert"] },
-  { title: "Dinner party II", date: "TBD", placeholder: true, courses: ["First course", "Main", "Dessert"] },
-  { title: "Dinner party III", date: "TBD", placeholder: true, courses: ["Amuse-bouche", "First course", "Main", "Cheese", "Dessert"] },
+  { title: "Mother's Day", date: "May 2026", placeholder: true, courses: ["Egg Beef Map Tofu", "Coconut Water Chicken", "Jasmine Tofu Pudding", "Tiramisu Cookie"] },
+  { title: "Vegetarian Special", date: "Jan 2025", placeholder: true, courses: ["Trinity", "Risotto Alla Funghi", "Rigatoni Alla Norma", "Brussel Sprouts", "Molten Lava Cake"] },
+  { title: "Ironmaxxing", date: "April 2026", placeholder: true, courses: ["Banchan", "Blended Dal Soup", "Roasted Beet + Citrus Salad", "Galbi Ssam", "Molten Lava Cake"] },
 ];
 
 /** The annual BBQ, by year: how many came. */
 export const BBQ_YEARS: { year: number; guests: number; placeholder?: true }[] = [
-  // TODO(Andrew): real years and head counts.
-  { year: 2022, guests: 12, placeholder: true },
-  { year: 2023, guests: 18, placeholder: true },
-  { year: 2024, guests: 25, placeholder: true },
-  { year: 2025, guests: 31, placeholder: true },
+  { year: 2022, guests: 25, placeholder: true },
+  { year: 2023, guests: 30, placeholder: true },
+  { year: 2024, guests: 35, placeholder: true },
+  { year: 2025, guests: 38, placeholder: true },
 ];
 
 /** Road trips in the Golf, for the odometer. */
 export const TRIPS: { place: string; km: number; placeholder?: true }[] = [
   // TODO(Andrew): real trips and the car's real odometer.
-  { place: "Road trip one", km: 900, placeholder: true },
-  { place: "Road trip two", km: 1400, placeholder: true },
-  { place: "Road trip three", km: 2600, placeholder: true },
+  { place: "Chicago", km: 1690, placeholder: true },
+  { place: "Montreal", km: 1200, placeholder: true },
+  { place: "Cleveland", km: 910, placeholder: true },
 ];
-export const ODOMETER_KM = 98000; // TODO(Andrew): the real reading.
+export const ODOMETER_KM = 147541;
 
 /** Mom's watercolours on the living-room wall. `src` (in /public/media/family/) replaces the drawn stand-in. */
 export const PAINTINGS: { id: "mountains" | "lotus" | "plum"; title: string; src?: string; placeholder?: true }[] = [

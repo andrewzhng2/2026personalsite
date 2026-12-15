@@ -53,7 +53,7 @@ export default function FamilyScene({ active, standalone }: SceneProps) {
         <span className="family__rod family__rod--top" />
         <div className="family__scroll-paper">
           <div className="family__scroll-img">
-            <Still slug="family" file="01.jpg" sizes="(max-width: 700px) 50vw, 22vw" />
+            <Still slug="family" file="family1.jpg" sizes="(max-width: 700px) 50vw, 22vw" />
           </div>
         </div>
         <span className="family__rod family__rod--bottom" />
@@ -61,15 +61,15 @@ export default function FamilyScene({ active, standalone }: SceneProps) {
 
       <figure className="family__print family__print--a">
         <div className="family__print-img">
-          <Still slug="family" file="02.jpg" sizes="16vw" />
+          <Still slug="family" file="family2.jpg" sizes="16vw" />
         </div>
-        <figcaption>Lantern festival</figcaption>
+        <figcaption>Lunar New Year!</figcaption>
       </figure>
       <figure className="family__print family__print--b">
         <div className="family__print-img">
-          <Still slug="family" file="03.jpg" sizes="16vw" />
+          <Still slug="family" file="family3.jpg" sizes="16vw" />
         </div>
-        <figcaption>Before I was born</figcaption>
+        <figcaption>The Zoo!</figcaption>
       </figure>
 
       <p className="family__vertical" lang="zh-Hans" title="When you drink water, remember its source">

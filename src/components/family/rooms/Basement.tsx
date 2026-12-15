@@ -119,7 +119,7 @@ function TvNote({ label, line, todo }: { label: string; line: string; todo?: str
         </span>
       </p>
       <p className="fm-pop__text">{line}</p>
-      {todo && process.env.NODE_ENV !== "production" && <p className="fm-pop__todo">To fill in: {todo}</p>}
+      {todo && process.env.NODE_ENV !== "production" && <p className="fm-pop__todo">{todo}</p>}
     </>
   );
 }

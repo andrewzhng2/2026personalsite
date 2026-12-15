@@ -44,10 +44,10 @@ const WHY = "TODO: a line or two on why this one.";
 export const HOOPS = {
   years: 9,
   favourites: [
-    { id: "team", label: "Team", value: "Miami Heat", why: WHY, color: "#98002E", ink: "#FFFFFF" },
-    { id: "player", label: "Player", value: "Dwyane Wade", why: WHY, color: "#111111", ink: "#FFD21F" },
-    { id: "shoe", label: "Shoe", value: "Kyrie 4", why: WHY, color: "#2A2A2E", ink: "#FFFFFF" },
-    { id: "shot", label: "Shot", value: "Turnaround Fadeaway", why: WHY, color: "#F9A01B", ink: "#141100" },
+    { id: "team", label: "Team", value: "Miami Heat", why: "first time I watched basketball I saw D Wade hit a half court buzzer beater", color: "#98002E", ink: "#FFFFFF" },
+    { id: "player", label: "Player", value: "Dwyane Wade", why: "that dunk on Varejao", color: "#111111", ink: "#FFD21F" },
+    { id: "shoe", label: "Shoe", value: "Kyrie 4", why: "Tride and true, nothing has come close to how fast and secure they feel", color: "#2A2A2E", ink: "#FFFFFF" },
+    { id: "shot", label: "Shot", value: "Turnaround Fadeaway", why: "rip kobe", color: "#F9A01B", ink: "#141100" },
   ] satisfies Favourite[],
 };
 
@@ -72,13 +72,13 @@ const YDS = [
 export const CLIMB = {
   years: 2,
   favMove: "dyno" as MoveId,
-  favMoveWhy: "TODO: why the dyno is the one.",
+  favMoveWhy: "cause i'm a strength merchant",
   moves: [
-    { id: "kneebar", name: "Double Knee Bar", line: "Feet on the wall, both knees jammed under the roof. Let go and rest." },
-    { id: "deadpoint", name: "Crimp Deadpoint", line: "Pop up off a crimp and grab the next one at the top of the move." },
-    { id: "lache", name: "Slab Lache", line: "Swing, let go and fly sideways across the slab to the next hold." },
-    { id: "dyno", name: "Dyno", line: "Jump for it. Both hands leave the wall and catch the jug." },
-    { id: "bathang", name: "Bat Hang", line: "Hook both feet under the roof, let go and hang upside down." },
+    { id: "kneebar", name: "Double Knee Bar", line: "Cheeky knee bar?" },
+    { id: "deadpoint", name: "Crimp Deadpoint", line: "Brave New World I'm coming for you" },
+    { id: "lache", name: "Slab Lache", line: "Jump and bam bam" },
+    { id: "dyno", name: "Dyno", line: "Flying squirrel type beat." },
+    { id: "bathang", name: "Bat Hang", line: "I am batman." },
   ] satisfies { id: MoveId; name: string; line: string }[],
   /** The ladders on the page, easiest first. `notes` labels a grade in brackets. */
   boulder: {
@@ -89,7 +89,7 @@ export const CLIMB = {
     notes: { V17: "Burden of Dreams" } as Record<string, string>,
   },
   sport: {
-    name: "Sport (Lead)",
+    name: "Sport (Lead is 5.10d)",
     sub: "YDS",
     scale: YDS,
     max: "5.11d",
@@ -109,9 +109,9 @@ export const LIFT = {
     { lift: "Bicep Curl", lb: 105 },
   ],
   /** Monday first. TODO: your real split. */
-  split: ["Push", "Pull", "Legs", "Push", "Pull", "Legs", "Rest"],
+  split: ["Chest", "Legs", "Arms", "Rest", "Back", "Shoulders", "Rest"],
   splitNote: "FST-7 is Fascia Stretch Training: finish each muscle group with 7 sets of 8–12 reps and 30–45 seconds of rest.",
-  inspiration: { name: "TODO: name", why: "TODO: a line on why they inspire you.", image: "lift/inspiration.jpg" },
+  inspiration: { name: "Chris Bumstead", why: "Mr Olympia GOAT", image: "lift/inspiration.jpg" },
   /** The bar on the page: a 45 lb bar plus these plates on each side. */
   plates: [45, 45, 45, 45],
   bar: 45,
@@ -148,9 +148,9 @@ export interface Sport {
 export const ROSTER: Sport[] = [
   {
     years: null,
-    tagline: "TODO: a short line.",
-    description: "TODO: a few sentences on how you got into it, when you played and what it means to you.",
-    facts: [["Years", "TODO"], ["Position", "TODO"]],
+    tagline: "I'm a sprinter, not a runner.",
+    description: "the OG sport, how I knew athletics were one of the most important things in everything.",
+    facts: [["Years", "7"], ["Position", "100m, Long Jump, High Jump"]],
     photos: ["roster/track.jpg", "roster/track-2.jpg", "roster/track-3.jpg"],
     id: "track",
     name: "Track & Field",
@@ -160,9 +160,9 @@ export const ROSTER: Sport[] = [
   },
   {
     years: null,
-    tagline: "TODO: a short line.",
-    description: "TODO: a few sentences on how you got into it, when you played and what it means to you.",
-    facts: [["Years", "TODO"], ["Position", "TODO"]],
+    tagline: "Gotta love disc",
+    description: "All the boys were on the varsity team, so had to drop track so I could join em!",
+    facts: [["Years", "3"], ["Position", "Cutter"]],
     photos: ["roster/ultimate.jpg", "roster/ultimate-2.jpg", "roster/ultimate-3.jpg"],
     id: "ultimate",
     name: "Ultimate",
@@ -172,9 +172,9 @@ export const ROSTER: Sport[] = [
   },
   {
     years: null,
-    tagline: "TODO: a short line.",
-    description: "TODO: a few sentences on how you got into it, when you played and what it means to you.",
-    facts: [["Years", "TODO"], ["Position", "TODO"]],
+    tagline: "volley on the ball",
+    description: "Also an OG sport for me, actually my first time I abused my hops",
+    facts: [["Years", "6"], ["Position", "2 or 5"]],
     photos: ["roster/volleyball.jpg", "roster/volleyball-2.jpg", "roster/volleyball-3.jpg"],
     id: "volleyball",
     name: "Volleyball",
@@ -184,9 +184,9 @@ export const ROSTER: Sport[] = [
   },
   {
     years: null,
-    tagline: "TODO: a short line.",
-    description: "TODO: a few sentences on how you got into it, when you played and what it means to you.",
-    facts: [["Years", "TODO"], ["Position", "TODO"]],
+    tagline: "How to be a Pace Merchant 101",
+    description: "Everybody played it in elementary school. ",
+    facts: [["Years", "4"], ["Position", "right footed LW, or LB"]],
     photos: ["roster/sunday-league.jpg", "roster/sunday-league-2.jpg", "roster/sunday-league-3.jpg"],
     id: "sunday-league",
     name: "Sunday League",
@@ -196,9 +196,9 @@ export const ROSTER: Sport[] = [
   },
   {
     years: null,
-    tagline: "TODO: a short line.",
-    description: "TODO: a few sentences on how you got into it, when you played and what it means to you.",
-    facts: [["Years", "TODO"], ["Position", "TODO"]],
+    tagline: "I wanted to learn how to ride horses.",
+    description: "I am Mongolian so I had to make my ancestors smile.",
+    facts: [["Years", "1"], ["Position", "Varsity English"]],
     photos: ["roster/equestrian.jpg", "roster/equestrian-2.jpg", "roster/equestrian-3.jpg"],
     id: "equestrian",
     name: "Equestrian",
@@ -208,8 +208,8 @@ export const ROSTER: Sport[] = [
   },
   {
     years: 8,
-    tagline: "Freestyle, every time.",
-    description: "TODO: how you started swimming, and your time coaching at St. Augustine: a favourite drill or the cue you repeat most.",
+    tagline: "I'm drowningggggg",
+    description: "As much as I hated it as a kid, it actually does do wonders as an adult (except for skin)",
     facts: [["Years", "8"], ["Stroke", "Freestyle"], ["Coached", "St. Augustine"]],
     photos: ["roster/swimming.jpg", "roster/swimming-2.jpg", "roster/swimming-3.jpg"],
     id: "swimming",
@@ -220,9 +220,9 @@ export const ROSTER: Sport[] = [
   },
   {
     years: null,
-    tagline: "TODO: a short line.",
-    description: "TODO: a few sentences on how you got into it, when you played and what it means to you.",
-    facts: [["Years", "TODO"], ["Position", "TODO"]],
+    tagline: "My dad's favourite (and only) sport",
+    description: "Trying to not lose the balls or slice right.",
+    facts: [["Years", "12"], ["Position", "Beginnner/Amateur"]],
     photos: ["roster/golf.jpg", "roster/golf-2.jpg", "roster/golf-3.jpg"],
     id: "golf",
     name: "Golf",
