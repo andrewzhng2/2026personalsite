@@ -1,7 +1,11 @@
 import type { NextConfig } from "next";
 
-// Fully static portfolio: no data fetching, so Cache Components and
-// partial prefetching (scaffold defaults) are left off on purpose.
-const nextConfig: NextConfig = {};
+const nextConfig: NextConfig = {
+  output: "export",
+  trailingSlash: true,
+  images: {
+    unoptimized: true,
+  },
+};
 
 export default nextConfig;
