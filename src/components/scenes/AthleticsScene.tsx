@@ -12,7 +12,7 @@ const CARDS = [
     file: "01.jpg",
     sport: "Basketball",
     tag: `${HOOPS.years} yrs`,
-    role: "Hooper",
+    role: "BALLLINNNNN",
     stats: [
       ["Years", String(HOOPS.years)],
       ["Team", HOOPS.favourites[0].value],
@@ -36,7 +36,7 @@ const CARDS = [
     file: "03.jpg",
     sport: "Lifting",
     tag: "PR",
-    role: "Strength",
+    role: "Bodybuilding",
     stats: LIFT.prs.slice(0, 3).map((p) => [p.lift, String(p.lb)]).concat([["Years", String(LIFT.years)]]),
   },
 ];

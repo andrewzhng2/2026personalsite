@@ -7,9 +7,9 @@ import SceneFrame, { type SceneProps } from "./SceneFrame";
 
 // Placeholder captions: swap for real ones.
 const STRIPS = [
-  { frames: ["01.jpg", "02.jpg", "03.jpg", "04.jpg"], caption: "Cottage · Aug", tilt: -5 },
-  { frames: ["05.jpg", "06.jpg", "07.jpg", "08.jpg"], caption: "Homecoming", tilt: 3 },
-  { frames: ["03.jpg", "07.jpg", "01.jpg", "06.jpg"], caption: "2:14 AM", tilt: -2 },
+  { frames: ["01.jpg", "02.jpg", "03.jpg", "04.jpg"], caption: "It's 2016", tilt: -5 },
+  { frames: ["05.jpg", "06.jpg", "07.jpg", "08.jpg"], caption: "For Us", tilt: 3 },
+  { frames: ["03.jpg", "07.jpg", "01.jpg", "06.jpg"], caption: "Every Year", tilt: -2 },
 ];
 
 /** Friends: photobooth strips print out of the slot, one flash at a time. */

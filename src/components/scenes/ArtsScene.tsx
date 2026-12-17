@@ -9,11 +9,11 @@ import SceneFrame, { type SceneProps } from "./SceneFrame";
 // Placeholder pages: swap in a real excerpt.
 const SCRIPT: { kind: "trans" | "slug" | "action" | "char" | "paren" | "dial"; text: string }[] = [
   { kind: "trans", text: "FADE IN:" },
-  { kind: "slug", text: "INT. BLACK BOX THEATRE – NIGHT" },
-  { kind: "action", text: "One light. One chair. ANDREW steps into the beam." },
-  { kind: "char", text: "ANDREW" },
-  { kind: "paren", text: "(to the dark)" },
-  { kind: "dial", text: "Every story I write starts right here." },
+  { kind: "slug", text: "EXT. ORCHARD – NIGHT" },
+  { kind: "action", text: "Moonlight filter through dense olive trees, casting sharp, shiting shadows across the stone courtyard." },
+  { kind: "char", text: "ROMEO" },
+  { kind: "paren", text: "(barely above a whisper)" },
+  { kind: "dial", text: "But soft! what light through through yonder window breaks?" },
 ];
 
 /**
